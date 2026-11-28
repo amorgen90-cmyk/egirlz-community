@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "EGIRLZ Community",
+  "version": "2.0.0",
+  "identifier": "com.egirlz.community",
+  "build": {
+    "frontendDist": "../desktop/resources"
+  },
+  "app": {
+    "windows": []
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "createUpdaterArtifacts": true,
+    "windows": {
+      "nsis": {
+        "displayLanguageSelector": false,
+        "installMode": "currentUser",
+        "languages": ["Russian", "English"]
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDJDM0Q5NkUyREFGQTI3QTkKUldTcEovcmE0cFk5TEJDRkFpSkhzOEluV05LS0F0WnRyNjViUFQ5U0N1TllaTTk4bGdlTFJobloK",
+      "endpoints": [
+        "https://github.com/amorgen90-cmyk/egirlz-community/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

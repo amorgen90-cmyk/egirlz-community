@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Подключение — EGIRLZ Community</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", sans-serif; background: #09090f; color: #f5f2ff; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 0, #24133d, transparent 62%), #09090f; }
+    main { width: min(100%, 520px); padding: 36px; border: 1px solid #ffffff20; border-radius: 24px; background: #121220; box-shadow: 0 24px 90px #0008; }
+    h1 { margin: 0 0 10px; font-size: 30px; }
+    p { color: #aaa6bb; line-height: 1.55; }
+    label { display: block; margin: 26px 0 8px; font-size: 14px; font-weight: 700; }
+    input { width: 100%; padding: 13px 14px; border: 1px solid #ffffff25; border-radius: 12px; outline: none; background: #09090f; color: white; font: inherit; }
+    input:focus { border-color: #9b5cff; box-shadow: 0 0 0 3px #9b5cff30; }
+    button { width: 100%; margin-top: 16px; padding: 13px; border: 0; border-radius: 12px; background: linear-gradient(110deg, #8652ff, #d74ac5); color: white; font: inherit; font-weight: 800; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    #message { min-height: 24px; margin: 14px 0 0; font-size: 14px; }
+    #message.error { color: #ff8295; }
+    #message.success { color: #c5ff45; }
+    .hint { margin-top: 22px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Подключение к серверу</h1>
+    <p>Приложение хранит изображения и интерфейс на этом компьютере. Для входа, регистрации и общих данных нужен адрес сервера владельца.</p>
+    <form id="connection-form">
+      <label for="server-origin">HTTPS-адрес общего сервера</label>
+      <input id="server-origin" name="server-origin" type="url" placeholder="https://ваш-адрес.example" autocomplete="url" required>
+      <button id="submit" type="submit">Сохранить и проверить</button>
+    </form>
+    <p id="message" role="status" aria-live="polite"></p>
+    <p class="hint">Адрес должен быть доступен участникам. Не вводите сюда пароли или секретные коды.</p>
+  </main>
+  <script>
+    const form = document.getElementById('connection-form');
+    const input = document.getElementById('server-origin');
+    const submit = document.getElementById('submit');
+    const message = document.getElementById('message');
+
+    async function readJson(response) {
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.error || `Ошибка ${response.status}`);
+      return body;
+    }
+
+    fetch('/desktop/config')
+      .then(readJson)
+      .then(config => { input.value = config.serverOrigin || ''; })
+      .catch(() => { message.textContent = 'Не удалось прочитать настройки подключения.'; message.className = 'error'; });
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      submit.disabled = true;
+      message.textContent = 'Сохраняю адрес и проверяю соединение…';
+      message.className = '';
+
+      try {
+        await readJson(await fetch('/desktop/config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ serverOrigin: input.value.trim() })
+        }));
+        await readJson(await fetch('/api/auth/status', { cache: 'no-store' }));
+        message.textContent = 'Сервер доступен. Открываю приложение…';
+        message.className = 'success';
+        location.href = '/';
+      } catch (error) {
+        message.textContent = error.message || 'Не удалось подключиться. Проверьте адрес и убедитесь, что сервер запущен.';
+        message.className = 'error';
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

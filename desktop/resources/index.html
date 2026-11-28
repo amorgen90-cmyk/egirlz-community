@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EGIRLZ Community — приложение</title>
+  <meta name="description" content="mellstroy.game — молодёжное Discord-сообщество, где пересекаются мемы, стримеры, персонажи, аренда e-girl и абсолютный хаос интернета." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts: Unbounded, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgPrimary: '#100e0c',
+            bgSecondary: '#1a1613',
+            cardBg: '#241f1b',
+            neonPurple: '#e07a4a',
+            acidLime: '#f0c27a',
+            brightPink: '#ff8f73',
+            electricBlue: '#8ec8b4',
+            textPrimary: '#f6efe6',
+            textSecondary: '#b4a79b',
+          },
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['Onest', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'float-slow': 'floatSlow 6s ease-in-out infinite',
+            'float-fast': 'floatFast 3.2s ease-in-out infinite',
+            'gradient-x': 'gradientShift 6s ease infinite',
+            'spin-slow': 'spin 20s linear infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(-1deg)' },
+              '50%': { transform: 'translateY(-12px) rotate(1.5deg)' },
+            },
+            floatFast: {
+              '0%, 100%': { transform: 'translateY(0px) scale(1)' },
+              '50%': { transform: 'translateY(-8px) scale(1.03)' },
+            },
+            gradientShift: {
+              '0%, 100%': { 'background-position': '0% 50%' },
+              '50%': { 'background-position': '100% 50%' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #100e0c;
+      --bg-secondary: #1a1613;
+      --card-bg: #241f1b;
+      --neon-purple: #e07a4a;
+      --acid-lime: #f0c27a;
+      --bright-pink: #ff8f73;
+      --electric-blue: #8ec8b4;
+      --text-primary: #f6efe6;
+      --text-secondary: #b4a79b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Onest', sans-serif;
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #100e0c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #e07a4a, #f0c27a);
+      border-radius: 999px;
+    }
+
+    header nav,
+    header nav a,
+    header #logo-btn,
+    header #logo-btn > span:last-child {
+      white-space: nowrap;
+    }
+
+    header nav {
+      flex-wrap: nowrap;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(224, 122, 74, 0.16), transparent 26rem),
+        radial-gradient(circle at 88% 18%, rgba(240, 194, 122, 0.08), transparent 22rem),
+        #100e0c !important;
+    }
+
+    header {
+      background: rgba(16, 14, 12, 0.88) !important;
+      border-bottom-color: rgba(240, 194, 122, 0.14) !important;
+    }
+
+    .btn-neon {
+      background: linear-gradient(135deg, #c45c32 0%, #e08a55 100%) !important;
+      box-shadow: 0 12px 34px rgba(196, 92, 50, 0.28) !important;
+      animation: none !important;
+    }
+
+    #egirl-rent {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(224, 122, 74, 0.12), transparent 32rem),
+        #100e0c !important;
+      border-top: 1px solid rgba(240, 194, 122, 0.12) !important;
+      border-bottom: 1px solid rgba(240, 194, 122, 0.12) !important;
+    }
+
+    #egirl-grid article,
+    #egirl-rent .egirl-poll-card,
+    #egirl-rent .glass-card {
+      border-radius: 22px !important;
+      background: rgba(32, 27, 23, 0.94) !important;
+      border: 1px solid rgba(224, 122, 74, 0.34) !important;
+      box-shadow: 0 18px 55px rgba(8, 6, 4, 0.42) !important;
+    }
+
+    #egirl-grid article:hover,
+    .main-poll-option:hover {
+      border-color: rgba(240, 194, 122, 0.7) !important;
+      box-shadow: 0 20px 60px rgba(196, 92, 50, 0.18) !important;
+    }
+
+    .cyber-grid {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(224, 122, 74, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(240, 194, 122, 0.05) 1px, transparent 1px);
+    }
+
+    .glass-card {
+      background: rgba(25, 25, 37, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .chrome-frame {
+      background: linear-gradient(145deg, rgba(32, 32, 48, 0.92), rgba(14, 14, 24, 0.96));
+      border: 1px solid rgba(197, 255, 69, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .glitch-text {
+      position: relative;
+      display: inline-block;
+    }
+    .glitch-text::before,
+    .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+    .glitch-text::before {
+      color: #f0c27a;
+      z-index: -1;
+      animation: glitchTop 3.6s infinite linear alternate-reverse;
+    }
+    .glitch-text::after {
+      color: #e07a4a;
+      z-index: -2;
+      animation: glitchBot 2.9s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitchTop {
+      0%, 92% { clip-path: inset(0 0 0 0); transform: translate(0); }
+      94% { clip-path: inset(12% 0 68% 0); transform: translate(-3px, 1px); }
+      97% { clip-path: inset(52% 0 15% 0); transform: translate(3px, -1px); }
+      100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+    }
+    @keyframes glitchBot {
+      0%, 91% { clip-path: inset(0 0 0 0); transform: translate(0); }
+      93% { clip-path: inset(62% 0 12% 0); transform: translate(3px, 1px); }
+      96% { clip-path: inset(18% 0 60% 0); transform: translate(-3px, -1px); }
+      100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+    }
+
+    .btn-neon {
+      background: linear-gradient(125deg, #9B5CFF 0%, #FF4FCB 50%, #57D9FF 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 5s ease infinite;
+      box-shadow: 0 0 25px rgba(155, 92, 255, 0.45), 0 0 50px rgba(255, 79, 203, 0.25);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+    .btn-neon:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 35px rgba(155, 92, 255, 0.8), 0 0 65px rgba(197, 255, 69, 0.28);
+    }
+
+    .sad-rain {
+      background-image: radial-gradient(rgba(87, 217, 255, 0.22) 1px, transparent 0);
+      background-size: 22px 22px;
+    }
+
+    #cursor-aura {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(155, 92, 255, 0.14) 0%, rgba(255, 79, 203, 0.05) 45%, transparent 72%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+
+    @keyframes account-menu-enter {
+      from { opacity: 0; transform: translateY(-8px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .account-menu:not(.hidden) {
+      animation: account-menu-enter .18s ease-out both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      #cursor-aura { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-bgPrimary text-textPrimary antialiased selection:bg-brightPink selection:text-white">
+
+  <!-- Desktop Cursor Aura -->
+  <div id="cursor-aura" class="hidden lg:block" aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-[110] flex flex-col gap-2.5 max-w-[92vw] sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== 1. ЗАКРЕПЛЁННАЯ ШАПКА ==================== -->
+  <header class="sticky top-0 z-50 w-full bg-[#09090F]/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+
+      <!-- Логотип mellstroy.game -->
+      <button id="logo-btn" type="button" aria-label="Логотип mellstroy.game" class="group flex items-center gap-2.5 text-left cursor-pointer select-none">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-neonPurple via-brightPink to-acidLime p-[1.5px] group-hover:rotate-12 transition-transform duration-300">
+          <span class="w-full h-full rounded-[10px] bg-[#09090F] flex items-center justify-center">
+            <svg class="w-5 h-5 text-acidLime" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.7 9.3L22 12L14.7 14.7L12 22L9.3 14.7L2 12L9.3 9.3L12 2Z"/>
+            </svg>
+          </span>
+        </span>
+        <span class="font-display font-black text-lg sm:text-2xl tracking-tight text-white whitespace-nowrap">
+          EGIRL<span class="text-neonPurple drop-shadow-[0_0_12px_rgba(155,92,255,0.85)]">Z</span>
+        </span>
+      </button>
+
+      <!-- Навигация на русском -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Основное меню">
+        <a href="#hero" class="px-2 py-2 rounded-xl text-sm font-semibold text-textSecondary hover:text-white hover:bg-white/5 transition whitespace-nowrap">Главная</a>
+        <a href="#egirl-rent" class="px-2 py-2 rounded-xl text-sm font-bold text-acidLime hover:text-white hover:bg-neonPurple/15 transition whitespace-nowrap">Каталог</a>
+        <a href="#pasha-fund" class="px-2 py-2 rounded-xl text-sm font-bold text-brightPink hover:text-white hover:bg-brightPink/15 transition whitespace-nowrap">Сбор</a>
+        <a href="#legends" class="px-2 py-2 rounded-xl text-sm font-semibold text-electricBlue hover:text-white hover:bg-white/5 transition whitespace-nowrap">Персонажи</a>
+        <a href="#blog" class="px-2 py-2 rounded-xl text-sm font-semibold text-textSecondary hover:text-white hover:bg-white/5 transition whitespace-nowrap">Блог</a>
+        <a href="#about" class="px-2 py-2 rounded-xl text-sm font-semibold text-textSecondary hover:text-white hover:bg-white/5 transition whitespace-nowrap">О нас</a>
+        <a href="#reviews" class="px-2 py-2 rounded-xl text-sm font-semibold text-textSecondary hover:text-white hover:bg-white/5 transition whitespace-nowrap">Отзывы</a>
+        <a href="#discord-block" class="px-2 py-2 rounded-xl text-sm font-semibold text-textSecondary hover:text-white hover:bg-white/5 transition whitespace-nowrap">Поддержка</a>
+        <div id="desktop-guest-actions" class="ml-2 flex items-center gap-2">
+          <a href="/auth.html" class="rounded-lg border border-white/15 px-3 py-2 text-sm font-bold text-white transition hover:border-[#a98cff] hover:bg-neonPurple/20 whitespace-nowrap">Войти</a>
+          <a href="/auth.html?mode=register" class="rounded-lg bg-neonPurple px-3 py-2 text-sm font-bold text-white transition hover:bg-brightPink whitespace-nowrap">Регистрация</a>
+        </div>
+        <div id="desktop-user-actions" class="hidden relative ml-2">
+          <button id="desktop-profile-toggle" type="button" aria-expanded="false" aria-haspopup="true" class="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-left transition hover:border-[#a98cff]/70 hover:bg-neonPurple/15">
+            <span id="desktop-profile-avatar" class="flex h-8 w-8 items-center justify-center rounded-lg bg-neonPurple/25 font-display text-sm font-black text-[#d8ceff]">?</span>
+            <span class="min-w-0">
+              <span id="desktop-profile-name" class="block max-w-28 truncate text-xs font-bold text-white">Профиль</span>
+              <span id="desktop-profile-role" class="block text-[10px] text-textSecondary">Аккаунт</span>
+            </span>
+            <span aria-hidden="true" class="text-[10px] text-white/55">▼</span>
+          </button>
+          <div id="desktop-profile-menu" class="account-menu hidden absolute right-0 top-full z-[70] mt-3 w-72 rounded-2xl border border-white/10 bg-[#15131f]/95 p-3 shadow-2xl backdrop-blur-xl">
+            <div class="border-b border-white/10 px-2 pb-3">
+              <p class="font-display text-xs font-bold text-white">ТВОЙ ПРОФИЛЬ</p>
+              <p id="desktop-profile-email" class="mt-1 truncate text-xs text-textSecondary"></p>
+            </div>
+            <a id="desktop-admin-link" href="/admin.html" class="hidden mt-2 block rounded-xl px-3 py-2.5 text-sm font-bold text-[#d8ceff] transition hover:bg-neonPurple/20">Открыть админ-панель ↗</a>
+            <button type="button" class="logout-action mt-2 w-full rounded-xl px-3 py-2.5 text-left text-sm font-bold text-rose-200 transition hover:bg-rose-400/10">Выйти из аккаунта</button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Правые кнопки -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="sound-btn" type="button" data-tooltip="Звуковые эффекты (по умолчанию выкл)" aria-label="Включить или выключить звуковые эффекты" class="p-2.5 rounded-xl bg-cardBg border border-white/10 text-textSecondary hover:text-acidLime hover:border-acidLime/40 transition cursor-pointer">
+          <svg id="icon-sound-off" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+          </svg>
+          <svg id="icon-sound-on" class="w-5 h-5 hidden text-acidLime" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+          </svg>
+        </button>
+
+        <a href="https://discord.gg/r7Wcg2MUc" target="_blank" rel="noopener noreferrer" data-sound="click" class="btn-neon inline-flex items-center gap-1.5 px-3.5 sm:px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm text-white">
+          <span>JOIN DISCORD</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button id="burger-btn" type="button" aria-label="Открыть мобильное меню" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl bg-cardBg border border-white/10 text-white hover:border-neonPurple transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное выдвижное меню -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#11111B]/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-1.5">
+      <a href="#hero" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-white hover:bg-neonPurple/20 transition">Главная</a>
+      <a href="#about" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-white hover:bg-neonPurple/20 transition">О сервере</a>
+      <a href="#legends" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-white hover:bg-neonPurple/20 transition">Персонажи</a>
+      <a href="#egirl-rent" class="mobile-link block px-4 py-3 rounded-xl font-bold text-brightPink hover:bg-brightPink/20 transition">💖 Аренда E-Girl (от 99 ₽)</a>
+      <a href="#pasha-fund" class="mobile-link block px-4 py-3 rounded-xl font-bold text-brightPink hover:bg-brightPink/20 transition">💌 Сбор для Паши</a>
+      <div id="mobile-guest-actions" class="grid grid-cols-2 gap-2 py-2">
+        <a href="/auth.html" class="mobile-link block rounded-xl border border-white/15 px-4 py-3 text-center font-bold text-white transition hover:bg-neonPurple/20">Войти</a>
+        <a href="/auth.html?mode=register" class="mobile-link block rounded-xl bg-neonPurple px-4 py-3 text-center font-bold text-white transition hover:bg-brightPink">Регистрация</a>
+      </div>
+      <div id="mobile-user-actions" class="hidden rounded-2xl border border-white/10 bg-white/5 p-3">
+        <p class="font-display text-[10px] font-bold text-textSecondary">ТВОЙ ПРОФИЛЬ</p>
+        <p id="mobile-profile-name" class="mt-1 truncate font-bold text-white"></p>
+        <p id="mobile-profile-email" class="mt-0.5 truncate text-xs text-textSecondary"></p>
+        <a id="mobile-admin-link" href="/admin.html" class="hidden mt-3 block rounded-xl bg-neonPurple/20 px-3 py-2.5 text-sm font-bold text-[#d8ceff] transition hover:bg-neonPurple/35">Открыть админ-панель ↗</a>
+        <button type="button" class="logout-action mt-3 w-full rounded-xl border border-white/10 px-3 py-2.5 text-left text-sm font-bold text-rose-200 transition hover:bg-rose-400/10">Выйти из аккаунта</button>
+      </div>
+      <a href="#blog" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-white hover:bg-neonPurple/20 transition">Блог</a>
+      <a href="#reviews" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-white hover:bg-neonPurple/20 transition">Отзывы</a>
+      <a href="#memes" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-white hover:bg-neonPurple/20 transition">Мемы</a>
+      <a href="#rules" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-white hover:bg-neonPurple/20 transition">Правила</a>
+      <a href="#discord-block" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-white hover:bg-neonPurple/20 transition">Контакты</a>
+      <div class="pt-2">
+        <a href="https://discord.gg/r7Wcg2MUc" target="_blank" rel="noopener noreferrer" class="btn-neon w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-display font-bold text-sm text-white">
+          JOIN DISCORD ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. ПЕРВЫЙ ЭКРАН (HERO) ==================== -->
+    <section id="hero" class="relative min-h-[90vh] flex items-center overflow-hidden cyber-grid py-12 sm:py-20">
+      <div class="absolute -top-24 -left-24 w-80 sm:w-[30rem] h-80 sm:h-[30rem] rounded-full bg-neonPurple/25 blur-[125px] pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute top-1/3 -right-24 w-80 sm:w-[28rem] h-80 sm:h-[28rem] rounded-full bg-brightPink/20 blur-[130px] pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute bottom-0 left-1/3 w-72 h-72 rounded-full bg-electricBlue/15 blur-[110px] pointer-events-none" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Левая колонка -->
+          <div class="lg:col-span-7 space-y-6 sm:space-y-7">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cardBg/90 border border-acidLime/45 font-mono text-xs font-bold text-acidLime">
+                <span class="w-2 h-2 rounded-full bg-acidLime animate-ping"></span>
+                ● СООБЩЕСТВО ОНЛАЙН
+              </span>
+              <span class="px-3 py-1 rounded-lg bg-brightPink/20 border border-brightPink/40 font-mono text-[11px] font-bold text-brightPink -rotate-2">
+                МЕМ-ДЕПАРТАМЕНТ
+              </span>
+              <span class="px-3 py-1 rounded-lg bg-neonPurple/20 border border-neonPurple/40 font-mono text-[11px] font-bold text-neonPurple rotate-2">
+                СЕРТИФИЦИРОВАННЫЙ ХАОС
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <h1 class="font-display font-black text-3xl sm:text-5xl xl:text-6xl leading-[1.06] tracking-tight uppercase">
+                <span class="glitch-text block text-white" data-text="ДОБРО ПОЖАЛОВАТЬ">ДОБРО ПОЖАЛОВАТЬ</span>
+                <span class="glitch-text block bg-gradient-to-r from-neonPurple via-brightPink to-electricBlue bg-clip-text text-transparent" data-text="В ХАОС.">В ХАОС.</span>
+              </h1>
+              <div class="pt-1 flex flex-wrap items-center gap-3">
+                <span class="font-display font-extrabold text-xl sm:text-3xl text-white">
+                  MELLSTROY<span class="text-acidLime">.GAME</span>
+                </span>
+                <span class="px-3 py-1 rounded-lg bg-white/10 border border-white/15 font-mono text-xs text-acidLime">
+                  БЕЗ ПРАВИЛ? ПОЧТИ.
+                </span>
+              </div>
+            </div>
+
+            <p class="text-base sm:text-lg text-textSecondary max-w-2xl leading-relaxed">
+              «Тут интернет становится немного страннее. Мемы, люди, общение и абсолютный хаос. Добро пожаловать в наше комьюнити».
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
+              <a href="https://discord.gg/r7Wcg2MUc" target="_blank" rel="noopener noreferrer" data-sound="click" class="btn-neon inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl font-display font-extrabold text-sm sm:text-base text-white">
+                <span>ВОЙТИ В DISCORD</span>
+                <span>→</span>
+              </a>
+              <a href="#egirl-rent" data-sound="click" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-cardBg hover:bg-cardBg/80 border border-brightPink/50 hover:border-brightPink font-display font-bold text-sm sm:text-base text-white transition">
+                <span>💖 АРЕНДА E-GIRL (ОТ 99 ₽)</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1 font-mono text-xs text-textSecondary">
+              <span class="px-3 py-1.5 rounded-xl bg-bgSecondary border border-white/10 text-electricBlue">⚡ ОНЛАЙН 24/7?</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bgSecondary border border-white/10 text-textSecondary">🔥 КРИНЖ И ИМБА</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bgSecondary border border-white/10 text-acidLime">👾 СВОЙ ВАЙБ</span>
+            </div>
+          </div>
+
+          <!-- Правая колонка: параллакс-коллаж -->
+          <div id="hero-collage" class="lg:col-span-5 relative flex items-center justify-center py-6">
+            <div class="relative w-full max-w-[430px] aspect-square">
+              <div class="absolute inset-3 rounded-full border border-dashed border-neonPurple/40 animate-spin-slow pointer-events-none"></div>
+
+              <div data-depth="16" class="parallax-el absolute inset-5 rounded-3xl chrome-frame p-3.5 flex flex-col justify-between overflow-hidden">
+                <div class="flex items-center justify-between px-1">
+                  <span class="font-mono text-[11px] font-bold text-acidLime">● CHAOS_HUB.EXE</span>
+                  <div class="flex gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brightPink"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-acidLime"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-electricBlue"></span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 my-2 flex-1">
+                  <div class="relative rounded-2xl overflow-hidden border border-brightPink/50">
+                    <img data-media="1" alt="Лерка Койс" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="relative rounded-2xl overflow-hidden border border-acidLime/50">
+                    <img data-media="3" alt="Мелстрой" class="w-full h-full object-cover object-top" />
+                  </div>
+                  <div class="relative rounded-2xl overflow-hidden border border-electricBlue/50">
+                    <img data-media="5" alt="Бустер" class="w-full h-full object-cover object-top" />
+                  </div>
+                </div>
+
+                <div class="px-2.5 py-1.5 rounded-xl bg-white/5 flex items-center justify-between font-mono text-[11px]">
+                  <span class="text-textSecondary">РЕЖИМ:</span>
+                  <span class="text-acidLime font-bold">БРО, ЭТО ИМБА</span>
+                </div>
+              </div>
+
+              <div data-depth="-22" class="parallax-el absolute -top-2 -left-2 sm:-left-5 px-3.5 py-2 rounded-2xl bg-acidLime text-[#09090F] font-display font-black text-xs shadow-xl -rotate-6 animate-float-slow select-none">
+                БЕЗ ПРАВИЛ? ПОЧТИ.
+              </div>
+              <div data-depth="24" class="parallax-el absolute -bottom-2 -right-1 sm:-right-5 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-brightPink to-neonPurple text-white font-display font-black text-xs shadow-xl rotate-6 animate-float-fast select-none">
+                СЕРТИФИЦИРОВАННЫЙ ХАОС
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. БЛОК «ЧТО ЭТО ЗА МЕСТО?» ==================== -->
+    <section id="about" class="py-20 sm:py-24 bg-bgSecondary/80 border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-electricBlue mb-2">// ЧТО ЭТО ЗА МЕСТО?</span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl text-white mb-4">
+            ТЫ ПОПАЛ В НУЖНОЕ МЕСТО.
+          </h2>
+          <p class="text-base sm:text-lg text-textSecondary leading-relaxed">
+            mellstroy.game — это Discord-сообщество, в котором пересекаются интернет-мемы, необычные персонажи, игровые вайбы и люди с чувством юмора.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div data-sound="hover" class="glass-card rounded-3xl p-6 border border-white/10 hover:border-acidLime/60 transition-all hover:-translate-y-1">
+            <span class="inline-block font-mono text-xs font-extrabold px-3 py-1 rounded-lg bg-acidLime/15 text-acidLime mb-4">01 — МЕМ-ЗОНА</span>
+            <h3 class="font-display font-bold text-xl text-white mb-2">01 — МЕМ-ЗОНА</h3>
+            <p class="text-sm text-textSecondary leading-relaxed">Мемы, приколы и всё, что сложно объяснить обычным людям.</p>
+          </div>
+
+          <div data-sound="hover" class="glass-card rounded-3xl p-6 border border-white/10 hover:border-neonPurple/60 transition-all hover:-translate-y-1">
+            <span class="inline-block font-mono text-xs font-extrabold px-3 py-1 rounded-lg bg-neonPurple/20 text-neonPurple mb-4">02 — КОМЬЮНИТИ</span>
+            <h3 class="font-display font-bold text-xl text-white mb-2">02 — КОМЬЮНИТИ</h3>
+            <p class="text-sm text-textSecondary leading-relaxed">Общение, знакомства, совместные активности и движ.</p>
+          </div>
+
+          <div data-sound="hover" class="glass-card rounded-3xl p-6 border border-white/10 hover:border-brightPink/60 transition-all hover:-translate-y-1">
+            <span class="inline-block font-mono text-xs font-extrabold px-3 py-1 rounded-lg bg-brightPink/20 text-brightPink mb-4">03 — ИНТЕРНЕТ-ЛЕГЕНДЫ</span>
+            <h3 class="font-display font-bold text-xl text-white mb-2">03 — ИНТЕРНЕТ-ЛЕГЕНДЫ</h3>
+            <p class="text-sm text-textSecondary leading-relaxed">Персонажи, интернет-культура и мемные истории.</p>
+          </div>
+
+          <div data-sound="hover" class="glass-card rounded-3xl p-6 border border-white/10 hover:border-electricBlue/60 transition-all hover:-translate-y-1">
+            <span class="inline-block font-mono text-xs font-extrabold px-3 py-1 rounded-lg bg-electricBlue/20 text-electricBlue mb-4">04 — ИГРОВОЙ РЕЖИМ</span>
+            <h3 class="font-display font-bold text-xl text-white mb-2">04 — ИГРОВОЙ РЕЖИМ</h3>
+            <p class="text-sm text-textSecondary leading-relaxed">Игры, активности, соревнования и события сообщества.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4, 5, 6. ИНТЕРНЕТ-ЛЕГЕНДЫ (ЗАЛ СЛАВЫ ИНТЕРНЕТА) ==================== -->
+    <section id="legends" class="py-20 sm:py-28 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-brightPink mb-2">// ИНТЕРНЕТ-ЛЕГЕНДЫ</span>
+            <h2 class="font-display font-black text-3xl sm:text-5xl text-white">
+              ЗАЛ СЛАВЫ ИНТЕРНЕТА
+            </h2>
+          </div>
+          <p class="text-textSecondary text-base sm:text-lg max-w-md">
+            Персонажи, мемы и легенды, которые стали частью нашей вселенной.
+          </p>
+        </div>
+
+        <!-- 4.1 ОСОБАЯ КАРТОЧКА: ЛЕРКА КОЙС (MEDIA[1] -> image1.jpg) -->
+        <div class="mb-10 rounded-3xl p-[2px] bg-gradient-to-r from-brightPink via-neonPurple to-electricBlue shadow-[0_0_45px_rgba(255,79,203,0.28)]">
+          <div class="rounded-[22px] bg-[#11111B] p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6">
+              <div class="relative rounded-2xl overflow-hidden border-2 border-brightPink/75 bg-[#09090F] shadow-xl">
+                <img data-media="1" alt="Лерка Койс" class="w-full h-[280px] sm:h-[360px] object-cover" />
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-5">
+              <div>
+                <span class="font-mono text-xs text-brightPink uppercase tracking-widest">ОСОБАЯ КАРТОЧКА • ФОТО #1</span>
+                <h3 class="font-display font-black text-3xl sm:text-5xl text-white mt-1">
+                  ЛЕРКА <span class="text-brightPink">КОЙС</span>
+                </h3>
+              </div>
+
+              <p class="text-textSecondary text-sm sm:text-base leading-relaxed">
+                Яркая карточка вселенной mellstroy.game с розово-фиолетовым неоновым свечением и мемными стикерами.
+              </p>
+
+              <button type="button" onclick="openProfileModal('lerka')" data-sound="click" class="btn-neon inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl font-display font-bold text-sm text-white cursor-pointer">
+                <span>Открыть профиль</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. ОТДЕЛЬНАЯ ПАНЕЛЬ №1 (MEDIA[7] -> image7.jpg): ГЕНСУХА И СОЗДАТЕЛЬ СЕРВЕРА (ПРОСТО ТОЛЯН) -->
+        <div class="mb-10 rounded-3xl p-[2px] bg-gradient-to-r from-acidLime via-electricBlue to-neonPurple shadow-[0_0_40px_rgba(197,255,69,0.2)]">
+          <div class="rounded-[22px] bg-[#141420] p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 order-2 lg:order-1 space-y-5">
+              <h3 class="font-display font-black text-2xl sm:text-4xl text-white leading-tight">
+                ГЕНСУХА И СОЗДАТЕЛЬ СЕРВЕРА MELLSTROY.GAME <span class="text-acidLime">(ПРОСТО ТОЛЯН)</span>
+              </h3>
+
+              <div class="p-4 sm:p-5 rounded-2xl bg-[#09090F] border-l-4 border-acidLime">
+                <p class="font-display font-extrabold text-base sm:text-xl text-acidLime uppercase tracking-wide">
+                  «ДАЖЕ БУТЫЛКА ПИВА НАС НЕ РАЗЛУЧИТ»
+                </p>
+              </div>
+
+              <button type="button" onclick="openProfileModal('gensuha_tolyan')" data-sound="click" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-acidLime text-[#09090F] font-display font-extrabold text-sm hover:scale-[1.02] transition cursor-pointer">
+                <span>Открыть профиль</span>
+                <span>→</span>
+              </button>
+            </div>
+
+            <div class="lg:col-span-6 order-1 lg:order-2">
+              <div class="relative rounded-2xl overflow-hidden border-2 border-acidLime/60 bg-[#09090F] shadow-xl">
+                <img data-media="7" alt="Генсуха и создатель сервера mellstroy.game Просто Толян" class="w-full h-[280px] sm:h-[360px] object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. ОТДЕЛЬНАЯ ПАНЕЛЬ №2 (MEDIA[8] -> image8.jpg): ПРОСТО ТОЛЯН И БЫВШАЯ ЛЕРКА КОЙС — ПЕЧАЛЬКА 🥺🥺 -->
+        <div class="mb-14 rounded-3xl p-[2px] bg-gradient-to-r from-electricBlue via-neonPurple to-brightPink/70 shadow-[0_0_40px_rgba(87,217,255,0.18)]">
+          <div class="rounded-[22px] bg-[#0D101D] sad-rain p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative overflow-hidden">
+            <div class="lg:col-span-6 space-y-5 relative z-10">
+              <h3 class="font-display font-black text-2xl sm:text-4xl text-white leading-tight">
+                ПРОСТО ТОЛЯН И БЫВШАЯ ЛЕРКА КОЙС <span class="text-electricBlue">🥺🥺</span>
+              </h3>
+
+              <div class="p-4 sm:p-5 rounded-2xl bg-[#09090F]/90 border-l-4 border-electricBlue">
+                <p class="font-display font-bold text-base sm:text-lg text-electricBlue">
+                  ПЕЧАЛЬКА 🥺🥺 • АРХИВНЫЙ ВАЙБ
+                </p>
+                <p class="text-xs sm:text-sm text-textSecondary mt-1">
+                  Тихий ночной момент во вселенной mellstroy.game 🥺🥺
+                </p>
+              </div>
+
+              <button type="button" onclick="openProfileModal('tolyan_ex_lerka')" data-sound="click" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-electricBlue text-[#09090F] font-display font-extrabold text-sm hover:scale-[1.02] transition cursor-pointer">
+                <span>Открыть профиль</span>
+                <span>→</span>
+              </button>
+            </div>
+
+            <div class="lg:col-span-6 relative z-10">
+              <div class="relative rounded-2xl overflow-hidden border-2 border-electricBlue/60 bg-[#09090F] shadow-xl">
+                <img data-media="8" alt="Просто Толян и бывшая Лерка Койс — Печалька 🥺🥺" class="w-full h-[280px] sm:h-[360px] object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ГАЛЕРЕЯ ПЕРСОНАЖЕЙ ПО ПОРЯДКУ (ФОТО 1–6, 9–10) -->
+        <div id="characters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Генерируется скриптом в строгом порядке: 1, 2, 3, 4, 5, 6, 9, 10 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== НОВЫЙ РАЗДЕЛ: АРЕНДА E-GIRL (ФОТО 11–14 ПО ПОРЯДКУ) ==================== -->
+    <section id="egirl-rent" class="py-20 sm:py-28 relative overflow-hidden bg-gradient-to-b from-[#0D0A18] via-[#130E22] to-[#09090F] border-y border-brightPink/20">
+      <div class="absolute -top-20 right-10 w-80 h-80 rounded-full bg-brightPink/15 blur-[120px] pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute bottom-10 left-10 w-80 h-80 rounded-full bg-acidLime/10 blur-[120px] pointer-events-none" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brightPink/15 border border-brightPink/40 font-mono text-xs font-bold text-brightPink mb-3">
+              <span>💖 BUDGET E-GIRL SERVICE • РУССКИЕ ЦЕНЫ</span>
+            </div>
+            <h2 class="font-display font-black text-3xl sm:text-5xl text-white leading-tight">
+              АРЕНДА E-GIRL <span class="text-acidLime">ОТ 99 ₽</span>
+            </h2>
+          </div>
+          <p class="text-textSecondary text-sm sm:text-base max-w-md leading-relaxed">
+            Самые дешёвые и народные тарифы на весь Discord. Тиммейты в катку, душевные разговоры в войсе и мем-сопровождение 24/7 без переплат.
+          </p>
+        </div>
+
+        <!-- Сетка карточек строго по порядку: image11, image12, image13, image14 -->
+        <div id="egirl-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Генерируется скриптом строго по порядку: 11, 12, 13, 14 -->
+        </div>
+
+        <div class="egirl-poll-card mt-12 mb-2 rounded-3xl border border-neonPurple/20 p-5 sm:p-7">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-5">
+            <div>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neonPurple/15 border border-neonPurple/30 font-mono text-[11px] font-bold text-[#b9a7ff]">
+                <span class="w-2 h-2 rounded-full bg-acidLime animate-pulse"></span>
+                Голосование сейчас
+              </span>
+              <h2 class="font-display font-black text-2xl sm:text-4xl text-white mt-3 whitespace-nowrap">Выбираем девушку для Павла</h2>
+            </div>
+            <p class="font-mono text-xs text-textSecondary whitespace-nowrap">Проголосуй за любимый вариант</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-[1fr_1.18fr_1fr] items-end gap-4">
+            <button type="button" data-main-vote="24" onclick="voteOnMainPage(24, 'Вариант 2', 181)" class="main-poll-option text-left rounded-2xl overflow-hidden border border-white/10 bg-[#10112a] transition">
+              <div class="px-3 pt-3"><span class="inline-flex rounded-lg bg-neonPurple/20 border border-neonPurple/40 px-2.5 py-1 font-mono text-[10px] font-bold text-[#cbbcff]">2 МЕСТО</span></div>
+              <div class="h-56 sm:h-64 overflow-hidden mt-3"><img data-media="24" alt="Вариант 2" class="w-full h-full object-cover object-top" /></div>
+              <div class="p-4 flex items-center justify-between gap-3 whitespace-nowrap">
+                <span class="font-display font-bold text-sm text-white">Вариант 2</span>
+                <span class="font-mono text-xs text-[#b9a7ff]"><span id="main-votes-24">181</span> голосов</span>
+              </div>
+            </button>
+            <button type="button" data-main-vote="25" onclick="voteOnMainPage(25, 'Вариант 1', 249)" class="main-poll-option text-left rounded-2xl overflow-hidden border-2 border-neonPurple/60 bg-[#10112a] shadow-[0_18px_55px_rgba(155,92,255,0.22)] transition">
+              <div class="px-3 pt-3"><span class="inline-flex rounded-lg bg-acidLime/15 border border-acidLime/40 px-2.5 py-1 font-mono text-[10px] font-bold text-acidLime">1 МЕСТО</span></div>
+              <div class="h-64 sm:h-80 overflow-hidden mt-3"><img data-media="25" alt="Вариант 1" class="w-full h-full object-cover object-top" /></div>
+              <div class="p-4 flex items-center justify-between gap-3 whitespace-nowrap">
+                <span class="font-display font-bold text-sm text-white">Вариант 1</span>
+                <span class="font-mono text-xs text-acidLime"><span id="main-votes-25">249</span> голосов</span>
+              </div>
+            </button>
+            <button type="button" data-main-vote="22" onclick="voteOnMainPage(22, 'Вариант 3', 128)" class="main-poll-option text-left rounded-2xl overflow-hidden border border-white/10 bg-[#10112a] transition">
+              <div class="px-3 pt-3"><span class="inline-flex rounded-lg bg-white/5 border border-white/15 px-2.5 py-1 font-mono text-[10px] font-bold text-textSecondary">3 МЕСТО</span></div>
+              <div class="h-56 sm:h-64 overflow-hidden mt-3"><img data-media="22" alt="Вариант 3" class="w-full h-full object-cover object-top" /></div>
+              <div class="p-4 flex items-center justify-between gap-3 whitespace-nowrap">
+                <span class="font-display font-bold text-sm text-white">Вариант 3</span>
+                <span class="font-mono text-xs text-[#b9a7ff]"><span id="main-votes-22">128</span> голосов</span>
+              </div>
+            </button>
+          </div>
+          <p id="main-vote-status" class="mt-4 font-mono text-[11px] text-textSecondary whitespace-nowrap">Выберите девушку для Павла</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="pasha-fund" class="relative overflow-hidden border-y border-brightPink/20 bg-gradient-to-br from-[#180f1d] via-[#11101b] to-[#17120f] py-16 sm:py-24">
+      <div class="pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-brightPink/15 blur-[120px]" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-acidLime/10 blur-[120px]" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="overflow-hidden rounded-[30px] border border-brightPink/25 bg-[#100e0c]/80 shadow-[0_24px_80px_rgba(255,79,203,0.12)] backdrop-blur-xl">
+          <div class="grid lg:grid-cols-[.8fr_1.2fr]">
+            <div class="relative flex min-h-64 flex-col items-center justify-center overflow-hidden border-b border-white/10 bg-gradient-to-br from-brightPink/15 via-neonPurple/10 to-transparent p-8 text-center lg:border-b-0 lg:border-r">
+              <div class="absolute h-40 w-40 rounded-full border border-brightPink/20"></div>
+              <div class="absolute h-56 w-56 rounded-full border border-brightPink/10"></div>
+              <div class="relative flex h-24 w-24 items-center justify-center rounded-[28px] border border-brightPink/30 bg-brightPink/10 text-5xl shadow-[0_0_45px_rgba(255,79,203,0.18)]" aria-hidden="true">💌</div>
+              <span class="relative mt-5 font-mono text-[10px] font-bold uppercase tracking-[.24em] text-brightPink">ОПЕРАЦИЯ «НАСТЯ»</span>
+            </div>
+
+            <div class="p-6 sm:p-9 lg:p-11">
+              <span class="inline-flex items-center gap-2 rounded-full border border-brightPink/25 bg-brightPink/10 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-brightPink">
+                СБОР ДЛЯ ПАШИ
+              </span>
+              <h2 class="mt-4 font-display text-2xl font-black leading-tight text-white sm:text-4xl">
+                ПОМОЖЕМ ПАШЕ <span class="text-brightPink">ВЕРНУТЬ НАСТЮ</span>
+              </h2>
+              <p class="mt-4 max-w-xl text-sm leading-relaxed text-textSecondary sm:text-base">
+                Большие чувства требуют большого жеста. Это отдельная панель поддержки Паши в его романтической миссии.
+              </p>
+
+              <div class="mt-6 rounded-2xl border border-white/10 bg-white/[.04] p-4 sm:p-5">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-textSecondary">СТАТУС СБОРА</span>
+                  <span class="inline-flex items-center gap-2 font-mono text-[10px] font-bold text-acidLime">
+                    <span class="h-2 w-2 rounded-full bg-acidLime/70"></span>
+                    ПРИЁМ СРЕДСТВ НЕ НАСТРОЕН
+                  </span>
+                </div>
+                <p class="mt-3 text-xs leading-relaxed text-textSecondary">
+                  Цель, прогресс и реквизиты появятся после подключения настоящего способа оплаты. Сейчас пожертвования не принимаются.
+                </p>
+              </div>
+
+              <button type="button" disabled aria-disabled="true" class="mt-5 w-full cursor-not-allowed rounded-xl border border-white/10 bg-white/5 px-5 py-3.5 font-display text-xs font-bold text-white/45 opacity-80 sm:w-auto">
+                <span class="line-through decoration-2">ПОДДЕРЖАТЬ ПАШУ</span> — СКОРО
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog" class="py-20 sm:py-28 bg-[#0B0A12] border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-acidLime mb-2">// ОБНОВЛЕНИЯ</span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl text-white">БЛОГ ПРОЕКТА</h2>
+          <p class="mt-3 max-w-2xl text-textSecondary">Новости, обновления приложения и поводы заглянуть в комьюнити.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="rounded-2xl bg-cardBg p-6 border border-white/10">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-brightPink">Каталог</span>
+            <h3 class="mt-3 font-display font-bold text-xl text-white">Выбирай персонажа</h3>
+            <p class="mt-2 text-sm text-textSecondary leading-relaxed">Смотри карточки, знакомься с описаниями и выбирай вариант, который подходит именно тебе.</p>
+          </article>
+          <article class="rounded-2xl bg-cardBg p-6 border border-white/10">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-neonPurple">Комьюнити</span>
+            <h3 class="mt-3 font-display font-bold text-xl text-white">Голосование</h3>
+            <p class="mt-2 text-sm text-textSecondary leading-relaxed">Участвуй в голосовании на странице и поддержи своего фаворита.</p>
+          </article>
+          <article class="rounded-2xl bg-cardBg p-6 border border-white/10">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-acidLime">Мем-зона</span>
+            <h3 class="mt-3 font-display font-bold text-xl text-white">Свежая порция мемов</h3>
+            <p class="mt-2 text-sm text-textSecondary leading-relaxed">Загляни в мем-зону и выбери категорию — там собраны шутки для своих.</p>
+            <a href="#memes" class="inline-flex mt-4 text-sm font-bold text-acidLime hover:text-white transition">Открыть мемы <span aria-hidden="true" class="ml-1">↓</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="py-20 sm:py-28 bg-bgSecondary/80 border-b border-white/5">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 text-center">
+          <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-brightPink mb-2">// МНЕНИЕ КОМЬЮНИТИ</span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl text-white">ОТЗЫВЫ</h2>
+        </div>
+        <div class="rounded-3xl bg-cardBg p-8 sm:p-12 border border-white/10 text-center">
+          <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-neonPurple/15 text-2xl text-neonPurple" aria-hidden="true">✦</div>
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Собираем отзывы участников</h3>
+          <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base text-textSecondary leading-relaxed">Здесь будут опубликованы реальные отзывы. Пока раздел только готовится — присоединяйся к Discord, чтобы поделиться впечатлениями.</p>
+          <a href="https://discord.gg/r7Wcg2MUc" target="_blank" rel="noopener noreferrer" class="btn-neon inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-xl font-display font-bold text-sm text-white">Оставить отзыв в Discord <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. МЕМ-ЗОНА ==================== -->
+    <section id="memes" class="py-20 sm:py-28 bg-bgSecondary/80 border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-acidLime mb-2">// МЕМ-ЗОНА</span>
+            <h2 class="font-display font-black text-3xl sm:text-5xl text-white">
+              МЕМЫ, КОТОРЫЕ НЕ НУЖНО ОБЪЯСНЯТЬ
+            </h2>
+          </div>
+
+          <div id="meme-filter-bar" class="flex flex-wrap gap-2" role="tablist" aria-label="Фильтры мемов">
+            <button type="button" data-cat="all" class="filter-btn px-4 py-2 rounded-xl font-mono text-xs font-bold bg-neonPurple text-white cursor-pointer transition">Все</button>
+            <button type="button" data-cat="streamers" class="filter-btn px-4 py-2 rounded-xl font-mono text-xs font-bold bg-cardBg text-textSecondary hover:text-white border border-white/10 cursor-pointer transition">Стримеры</button>
+            <button type="button" data-cat="absurd" class="filter-btn px-4 py-2 rounded-xl font-mono text-xs font-bold bg-cardBg text-textSecondary hover:text-white border border-white/10 cursor-pointer transition">Абсурд</button>
+            <button type="button" data-cat="discord" class="filter-btn px-4 py-2 rounded-xl font-mono text-xs font-bold bg-cardBg text-textSecondary hover:text-white border border-white/10 cursor-pointer transition">Discord</button>
+            <button type="button" data-cat="community" class="filter-btn px-4 py-2 rounded-xl font-mono text-xs font-bold bg-cardBg text-textSecondary hover:text-white border border-white/10 cursor-pointer transition">Комьюнити-мемы</button>
+          </div>
+        </div>
+
+        <div id="memes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Генерируется скриптом -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. DISCORD COMMUNITY ==================== -->
+    <section id="discord-block" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="relative rounded-[32px] overflow-hidden p-8 sm:p-12 lg:p-16 bg-gradient-to-br from-[#3a241c] via-[#c45c32] to-[#e8b86a] shadow-[0_25px_80px_rgba(196,92,50,0.32)]">
+          <div class="absolute inset-0 cyber-grid opacity-25 pointer-events-none" aria-hidden="true"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/30 backdrop-blur-md border border-white/20 font-mono text-xs font-bold text-white">
+                <span>●</span>
+                <span>MELLSTROY.GAME DISCORD</span>
+              </div>
+
+              <h2 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.06]">
+                ХВАТИТ СМОТРЕТЬ СО СТОРОНЫ.
+              </h2>
+
+              <p class="text-white/90 text-base sm:text-xl max-w-xl leading-relaxed">
+                Залетай в mellstroy.game. Познакомимся, пообщаемся и устроим немного интернет-хаоса.
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                <a href="https://discord.gg/r7Wcg2MUc" target="_blank" rel="noopener noreferrer" data-sound="click" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-[#09090F] hover:bg-[#141420] text-white font-display font-black text-sm sm:text-base shadow-2xl transition">
+                  <span>JOIN THE SERVER</span>
+                  <span class="text-acidLime">↗</span>
+                </a>
+
+                <button id="copy-link-btn" type="button" data-sound="click" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-mono text-xs sm:text-sm font-bold cursor-pointer transition">
+                  <span>📋</span>
+                  <span id="copy-link-text">Скопировать ссылку</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="rounded-3xl bg-[#09090F]/85 backdrop-blur-xl border border-white/20 p-6 shadow-2xl space-y-4">
+                <div class="flex items-center gap-3.5 border-b border-white/10 pb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-neonPurple to-brightPink flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-display font-bold text-white text-base">mellstroy.game</div>
+                    <div class="font-mono text-xs text-acidLime">● СООБЩЕСТВО ОНЛАЙН</div>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 font-mono text-xs text-textSecondary space-y-1.5">
+                  <div>Инвайт: <span class="text-white font-bold">https://discord.gg/r7Wcg2MUc</span></div>
+                  <div>Формат: <span class="text-electricBlue">Мемы • Общение • Аренда E-Girl</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. ПРАВИЛА СООБЩЕСТВА ==================== -->
+    <section id="rules" class="py-20 sm:py-24 bg-bgSecondary/70 border-t border-white/5">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-neonPurple mb-2">// ПРАВИЛА СООБЩЕСТВА</span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl text-white mb-4">
+            ХАОС ХАОСОМ, НО ЕСТЬ ПРАВИЛА.
+          </h2>
+          <p class="text-sm text-textSecondary">
+            Базовые разделы кодекса сервера. Подробные и актуальные правила редактируются владельцем сервера внутри Discord.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="rounded-2xl bg-cardBg p-6 border border-white/10">
+            <h3 class="font-display font-bold text-lg text-white mb-2">01. Уважение к участникам</h3>
+            <p class="text-sm text-textSecondary leading-relaxed">Уважай других участников, не переходи на личности и не порти людям настроение.</p>
+          </div>
+
+          <div class="rounded-2xl bg-cardBg p-6 border border-white/10">
+            <h3 class="font-display font-bold text-lg text-white mb-2">02. Запрет спама</h3>
+            <p class="text-sm text-textSecondary leading-relaxed">Не засоряй чаты и войсы флудом, бессмысленными пингами и лишними ссылками.</p>
+          </div>
+
+          <div class="rounded-2xl bg-cardBg p-6 border border-white/10">
+            <h3 class="font-display font-bold text-lg text-white mb-2">03. Запрет травли и угроз</h3>
+            <p class="text-sm text-textSecondary leading-relaxed">Травля, буллинг, агрессия и любые угрозы в адрес участников строго запрещены.</p>
+          </div>
+
+          <div class="rounded-2xl bg-cardBg p-6 border border-white/10">
+            <h3 class="font-display font-bold text-lg text-white mb-2">04. Запрет мошенничества</h3>
+            <p class="text-sm text-textSecondary leading-relaxed">Любой скам, фишинг, обман и вредоносный контент приводят к жёстким мерам.</p>
+          </div>
+
+          <div class="rounded-2xl bg-cardBg p-6 border border-white/10">
+            <h3 class="font-display font-bold text-lg text-white mb-2">05. Правила публикации контента</h3>
+            <p class="text-sm text-textSecondary leading-relaxed">Кидай мемы, клипы и медиа в нужные каналы и соблюдай правила платформы.</p>
+          </div>
+
+          <div class="rounded-2xl bg-cardBg p-6 border border-white/10">
+            <h3 class="font-display font-bold text-lg text-white mb-2">06. Работа модерации</h3>
+            <p class="text-sm text-textSecondary leading-relaxed">Модерация следит за порядком и атмосферой. Решения могут уточняться владельцем сервера.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 10. ФУТЕР ==================== -->
+  <footer class="border-t border-white/10 bg-[#07070C] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div>
+          <a href="#hero" class="font-display font-black text-2xl text-white">
+            mellstroy<span class="text-neonPurple">.game</span>
+          </a>
+          <p class="font-mono text-xs sm:text-sm text-textSecondary mt-1.5">
+            INTERNET CULTURE. COMMUNITY. CHAOS.
+          </p>
+        </div>
+
+        <nav class="flex flex-wrap gap-4 sm:gap-6 text-sm font-medium text-textSecondary" aria-label="Меню в подвале">
+          <a href="https://discord.gg/r7Wcg2MUc" target="_blank" rel="noopener noreferrer" class="text-acidLime hover:underline font-semibold">Discord ↗</a>
+          <a href="#hero" class="hover:text-white transition">Главная</a>
+          <a href="#legends" class="hover:text-white transition">Персонажи</a>
+          <a href="#egirl-rent" class="text-brightPink hover:underline transition">E-Girl Аренда</a>
+          <a href="#pasha-fund" class="text-brightPink hover:underline transition">Сбор для Паши</a>
+          <a href="#blog" class="hover:text-white transition">Блог</a>
+          <a href="#reviews" class="hover:text-white transition">Отзывы</a>
+          <a href="#memes" class="hover:text-white transition">Мемы</a>
+          <a href="#rules" class="hover:text-white transition">Правила</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-textSecondary">
+        <div>© 2026 mellstroy.game</div>
+        <div class="flex items-center gap-3">
+          <span>not a normal community</span>
+        </div>
+      </div>
+      <div class="mt-8 flex flex-col items-center gap-4 border-t border-white/10 pt-6 sm:flex-row sm:justify-between">
+        <div id="footer-guest-actions" class="flex flex-wrap items-center justify-center gap-3">
+          <a href="/auth.html" class="rounded-xl bg-neonPurple px-5 py-3 font-display text-xs font-bold text-white transition hover:bg-brightPink">Вход / Регистрация</a>
+          <a href="/auth.html?mode=register" class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-display text-xs font-bold text-white transition hover:bg-white/10">Создать аккаунт</a>
+        </div>
+        <div id="footer-user-actions" class="hidden flex flex-wrap items-center justify-center gap-3">
+          <span class="text-sm font-bold text-white">Профиль: <span id="footer-profile-name" class="text-[#d8ceff]"></span></span>
+          <a id="footer-admin-link" href="/admin.html" class="hidden rounded-xl bg-neonPurple/20 px-4 py-2.5 text-xs font-bold text-[#d8ceff] transition hover:bg-neonPurple/35">Админ-панель ↗</a>
+          <button type="button" class="logout-action rounded-xl border border-white/15 px-4 py-2.5 text-xs font-bold text-rose-200 transition hover:bg-rose-400/10">Выйти</button>
+        </div>
+        <a id="footer-admin-login" href="/auth.html?mode=admin" class="font-mono text-[10px] text-textSecondary transition hover:text-[#c7afff]">Вход для администрации ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО ==================== -->
+  <div id="modal-backdrop" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xl" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-[470px] max-h-[92vh] overflow-y-auto rounded-[28px] bg-[#171326] border border-[#a98cff]/35 p-3 sm:p-4 shadow-[0_28px_100px_rgba(82,53,165,0.55)]">
+      <button id="modal-close" type="button" aria-label="Закрыть модальное окно" class="absolute top-5 right-5 z-20 w-9 h-9 rounded-full bg-[#171326]/90 border border-white/15 hover:bg-[#7658ff] text-white text-sm font-bold flex items-center justify-center cursor-pointer transition">
+        ✕
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Подсказка при наведении (Tooltip) -->
+  <div id="hover-tooltip" class="fixed z-[120] hidden pointer-events-none px-3 py-1.5 rounded-xl bg-[#09090F] border border-acidLime/50 text-acidLime font-mono text-xs font-bold shadow-xl"></div>
+
+  <script>
+    // =========================================================
+    // Пути MEDIA должны соответствовать файлам рядом с HTML.
+    // =========================================================
+    const MEDIA = {
+      1: 'image1.jpg',   // Лерка Койс
+      3: 'image3.jpg',   // Мелстрой
+      4: 'image4.jpg',   // Александр Пистолетов
+      5: 'image5.jpg',   // Бустер
+      6: 'image6.jpg',   // Мисоло
+      7: 'image7.jpg',   // Генсуха и создатель сервера mellstroy.game (ПРОСТО ТОЛЯН)
+      8: 'image8.jpg',   // Просто Толян и бывшая Лерка Койс — панель "ПЕЧАЛЬКА 🥺🥺"
+      10: 'image10.jpg', // Мистер Бист
+      11: 'image11.jpg', // E-Girl #1 — Патриотичный поддержка-пак (99 ₽)
+      12: 'image12.jpg', // E-Girl #2 — Кассирша из пекарни (149 ₽)
+      13: 'image13.jpg', // E-Girl #3 — Ночная палата №6 (199 ₽)
+      14: 'image14.jpg', // E-Girl #4 — Элитный Леопард VIP (299 ₽)
+      15: 'image15.jpg',
+      16: 'image16.jpg',
+      22: 'image22.jpg',
+      24: 'image24.jpg',
+      25: 'image25.jpg'
+    };
+
+    const MEDIA_LABELS = {
+      1: 'ЛЕРКА КОЙС',
+      3: 'МЕЛСТРОЙ',
+      4: 'АЛЕКСАНДР ПИСТОЛЕТОВ',
+      5: 'БУСТЕР',
+      6: 'МИСОЛО',
+      7: 'ГЕНСУХА И ПРОСТО ТОЛЯН',
+      8: 'ПРОСТО ТОЛЯН И БЫВШАЯ ЛЕРКА КОЙС 🥺🥺',
+      10: 'МИСТЕР БИСТ',
+      11: 'image11 — E-GIRL (99 ₽/ЧАС)',
+      12: 'image12 — E-GIRL (149 ₽/ЧАС)',
+      13: 'image13 — E-GIRL (199 ₽/ЧАС)',
+      14: 'image14 — E-GIRL (299 ₽/ЧАС)',
+      15: 'image15 — НОВАЯ E-GIRL',
+      16: 'image16 — НОВАЯ E-GIRL',
+      22: 'КАНДИДАТКА ДЛЯ ПАВЛА',
+      24: 'КАНДИДАТКА ДЛЯ ПАВЛА',
+      25: 'ПОБЕДИТЕЛЬНОЕ ФОТО ДЛЯ ПАВЛА'
+    };
+
+    function createPlaceholderDataUrl(num, fileName) {
+      const label = MEDIA_LABELS[num] || `MEDIA #${num}`;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#191925"/>
+              <stop offset="50%" stop-color="#25183B"/>
+              <stop offset="100%" stop-color="#111927"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#g)"/>
+          <rect x="28" y="28" width="744" height="544" rx="28" fill="none" stroke="#9B5CFF" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="12 10"/>
+          <rect x="310" y="135" width="180" height="72" rx="18" fill="#C5FF45"/>
+          <text x="400" y="183" text-anchor="middle" fill="#09090F" font-family="monospace" font-size="32" font-weight="800">image${num}</text>
+          <text x="400" y="275" text-anchor="middle" fill="#F5F2FF" font-family="sans-serif" font-size="30" font-weight="800">${label}</text>
+          <text x="400" y="330" text-anchor="middle" fill="#57D9FF" font-family="monospace" font-size="24">Файл: ${fileName}</text>
+          <text x="400" y="385" text-anchor="middle" fill="#9693A8" font-family="sans-serif" font-size="20">Положи ${fileName} рядом с HTML-файлом</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+    }
+
+    function bindMediaElement(img, num) {
+      const fileName = MEDIA[num];
+      if (!img || !fileName) return;
+
+      img.onerror = function () {
+        this.onerror = null;
+        this.src = createPlaceholderDataUrl(num, fileName);
+      };
+      img.src = fileName;
+    }
+
+    function refreshAllMedia() {
+      document.querySelectorAll('img[data-media]').forEach(img => {
+        const num = Number(img.dataset.media);
+        bindMediaElement(img, num);
+      });
+    }
+
+    // =========================================================
+    // ПЕРСОНАЖИ (ПОРЯДОК 1..6, 9..10 + ОСОБЫЕ ПАНЕЛИ 1, 7, 8)
+    // =========================================================
+    const CHARACTERS = [
+      {
+        id: 'lerka',
+        num: 1,
+        name: 'Лерка Койс',
+        desc: 'Розово-неоновый вайб, стикеры KOYS MODE: ON и INTERNET ICON.',
+        themeClass: 'from-pink-600/30 via-purple-600/20 to-[#191925] border-brightPink/60 hover:border-brightPink'
+      },
+      {
+        id: 'mellstroy',
+        num: 3,
+        name: 'Мелстрой',
+        desc: 'Яркий контрастный стиль и хаос интернет-легенд.',
+        themeClass: 'from-red-600/35 via-amber-500/20 to-[#191925] border-red-500/60 hover:border-amber-400'
+      },
+      {
+        id: 'pistoletov',
+        num: 4,
+        name: 'Александр Пистолетов',
+        desc: 'Классика интернет-мемов в сочном оформлении.',
+        themeClass: 'from-fuchsia-600/30 via-lime-400/15 to-[#191925] border-fuchsia-500/60 hover:border-acidLime'
+      },
+      {
+        id: 'buster',
+        num: 5,
+        name: 'Бустер',
+        desc: 'Стримерский драйв и энергия вечернего эфира.',
+        themeClass: 'from-violet-600/35 via-purple-500/20 to-[#191925] border-neonPurple/60 hover:border-electricBlue'
+      },
+      {
+        id: 'misolo',
+        num: 6,
+        name: 'Мисоло',
+        desc: 'Игровой вайб, клавиатура и ночной онлайн.',
+        themeClass: 'from-cyan-500/30 via-blue-600/20 to-[#191925] border-electricBlue/60 hover:border-acidLime'
+      },
+      {
+        id: 'mrbeast',
+        num: 10,
+        name: 'Мистер Бист',
+        desc: 'Масштабный игровой стиль в сине-голубой гамме.',
+        themeClass: 'from-sky-500/30 via-blue-700/25 to-[#191925] border-sky-400/60 hover:border-electricBlue'
+      },
+      {
+        id: 'gensuha_tolyan',
+        num: 7,
+        name: 'Генсуха и создатель сервера mellstroy.game (ПРОСТО ТОЛЯН)',
+        desc: 'Отдельная легендарная панель создателя сервера mellstroy.game и Генсухи.',
+        themeClass: 'from-lime-500/30 via-cyan-500/20 to-[#191925] border-acidLime/70'
+      },
+      {
+        id: 'tolyan_ex_lerka',
+        num: 8,
+        name: 'Просто Толян и бывшая Лерка Койс',
+        desc: 'Отдельная меланхоличная панель с атмосферой «ПЕЧАЛЬКА 🥺🥺».',
+        themeClass: 'from-sky-600/30 via-indigo-700/25 to-[#191925] border-electricBlue/70'
+      }
+    ];
+
+    const charactersGrid = document.getElementById('characters-grid');
+    const gridOrderIds = ['lerka', 'mellstroy', 'pistoletov', 'buster', 'misolo', 'mrbeast'];
+
+    gridOrderIds.forEach(id => {
+      const c = CHARACTERS.find(item => item.id === id);
+      const card = document.createElement('article');
+      card.className = `group rounded-3xl bg-gradient-to-b ${c.themeClass} border overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl cursor-pointer`;
+      card.setAttribute('data-sound', 'hover');
+
+      card.innerHTML = `
+        <div>
+          <div class="relative h-64 bg-[#0D0D15] overflow-hidden">
+            <img data-media="${c.num}" alt="${c.name}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-5">
+            <h3 class="font-display font-black text-xl text-white mb-1.5">${c.name}</h3>
+            <p class="text-xs sm:text-sm text-textSecondary leading-relaxed">${c.desc}</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5">
+          <button type="button" class="w-full py-3 px-4 rounded-xl bg-white/10 group-hover:bg-white/20 border border-white/15 font-display font-bold text-xs text-white flex items-center justify-between transition">
+            <span>Открыть профиль</span>
+            <span>→</span>
+          </button>
+        </div>
+      `;
+
+      card.addEventListener('click', () => {
+        playEffect('click');
+        openProfileModal(c.id);
+      });
+
+      charactersGrid.appendChild(card);
+    });
+
+    // =========================================================
+    // РАЗДЕЛ АРЕНДЫ E-GIRL (ПО ПОРЯДКУ: image11, image12, image13, image14)
+    // =========================================================
+    const EGIRLS = [
+      {
+        id: 'egirl11',
+        num: 11,
+        caption: 'image11',
+        title: 'Елена Дилдо',
+        age: 36,
+        city: 'Москва',
+        price: 99,
+        oldPrice: 999,
+        badge: 'ХИТ ЗА 99 ₽',
+        perks: ['Дерзкий характер без фильтров', 'Общение с огоньком и провокациями', 'Никаких скучных разговоров'],
+        borderClass: 'border-electricBlue/60 hover:border-acidLime'
+      },
+      {
+        id: 'egirl12',
+        num: 12,
+        caption: 'image12',
+        title: 'Анастасия Брагина',
+        age: 22,
+        city: 'Санкт-Петербург',
+        price: 99,
+        oldPrice: 999,
+        badge: 'ВЫГОДНЫЙ ТАРИФ',
+        perks: ['Яркая энергия без тормозов', 'Общение с настроением и юмором', 'Всегда есть что обсудить'],
+        borderClass: 'border-neonPurple/60 hover:border-brightPink'
+      },
+      {
+        id: 'egirl13',
+        num: 13,
+        caption: 'image13',
+        title: 'Игорь Синяк',
+        age: 33,
+        city: 'Казань',
+        price: 99,
+        oldPrice: 999,
+        badge: 'ПОСЛЕ СЛИТОЙ КАТКИ',
+        perks: ['Эпатаж без границ', 'Общение с перчинкой и сарказмом', 'Скучно точно не будет'],
+        borderClass: 'border-acidLime/60 hover:border-electricBlue'
+      },
+      {
+        id: 'egirl14',
+        num: 14,
+        caption: 'image14',
+        title: 'Мама Огра',
+        age: 52,
+        city: 'Минск',
+        price: 99,
+        oldPrice: 999,
+        badge: 'ПРЕМИУМ ХАОС',
+        perks: ['Материнская забота с характером', 'Тёплые разговоры по душам', 'Поддержка с огрским размахом'],
+        borderClass: 'border-brightPink/70 hover:border-acidLime'
+      },
+      {
+        id: 'egirl15',
+        num: 15,
+        caption: 'image15',
+        title: 'Эмма Майерс',
+        age: 24,
+        city: 'Нижний Новгород',
+        price: 99,
+        oldPrice: 999,
+        badge: 'НОВОЕ',
+        perks: ['Милая улыбка с ноткой безумия', 'Лёгкое общение и искренний смех', 'Позитив даже в самый странный день'],
+        borderClass: 'border-neonPurple/60 hover:border-brightPink'
+      },
+      {
+        id: 'egirl16',
+        num: 16,
+        caption: 'image16',
+        title: 'Уэнсдей Аддамс',
+        age: 24,
+        city: 'Екатеринбург',
+        price: 99,
+        oldPrice: 999,
+        badge: 'НОВОЕ',
+        perks: ['Мрачный вайб без лишних эмоций', 'Саркастичные разговоры после полуночи', 'Поддержка без сантиментов'],
+        borderClass: 'border-electricBlue/60 hover:border-acidLime'
+      },
+      {
+        id: 'egirl-booked',
+        num: 22,
+        caption: 'booked',
+        title: 'VIP-Сопровождение',
+        age: 22,
+        city: 'Москва',
+        price: 99,
+        oldPrice: 999,
+        badge: 'ЗАБРОНИРОВАНО',
+        perks: ['Персональное общение', 'Совместные катки', 'Полный вечерний формат'],
+        borderClass: 'border-white/15',
+        booked: true
+      }
+    ];
+
+    let creatorSettings = {};
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    const egirlGrid = document.getElementById('egirl-grid');
+
+    function renderEgirlGrid() {
+      egirlGrid.innerHTML = '';
+      EGIRLS.forEach(item => {
+      const card = document.createElement('article');
+      card.className = `group rounded-3xl bg-cardBg/95 border ${item.borderClass} overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-2xl`;
+
+      card.innerHTML = `
+        <div>
+          <div class="relative h-72 bg-[#09090F] overflow-hidden">
+            <img data-media="${item.num}" alt="${escapeHTML(item.caption)} — ${escapeHTML(item.title)}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-2xl bg-[#09090F]/90 backdrop-blur-md border border-white/15 flex items-baseline justify-between">
+              <div>
+                <span class="font-display font-black text-xl ${item.booked ? 'text-textSecondary line-through decoration-brightPink decoration-2' : 'text-acidLime'}">${item.price} ₽</span>
+                <span class="font-mono text-xs text-textSecondary">/ час</span>
+              </div>
+              <span class="font-mono text-xs text-textSecondary line-through">${item.oldPrice} ₽</span>
+            </div>
+          </div>
+
+          <div class="p-5 space-y-3">
+            <div>
+              <h3 class="font-display font-black text-lg text-white mt-0.5 ${item.booked ? 'line-through decoration-brightPink decoration-2 opacity-70' : ''}">${escapeHTML(item.title)}</h3>
+              <p class="mt-1 font-mono text-[10px] text-[#b9a2ff]">${item.age} лет • ${escapeHTML(item.city)}</p>
+            </div>
+
+            <ul class="space-y-1.5 text-xs text-textSecondary">
+              ${item.perks.map(p => `<li class="flex items-center gap-2 ${item.booked ? 'line-through opacity-60' : ''}"><span class="${item.booked ? 'text-brightPink' : 'text-acidLime'}">${item.booked ? '×' : '✓'}</span><span>${escapeHTML(p)}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div class="px-5 pb-5">
+          ${item.booked ? `
+            <button type="button" disabled class="w-full py-3.5 px-4 rounded-2xl bg-white/5 border border-white/10 font-display font-extrabold text-xs text-textSecondary flex items-center justify-center cursor-not-allowed">
+              ЗАБРОНИРОВАНО
+            </button>
+          ` : `
+            <button type="button" onclick="openEgirlRentModal('${item.id}')" data-sound="click" class="btn-neon w-full py-3.5 px-4 rounded-2xl font-display font-extrabold text-xs text-white flex items-center justify-between cursor-pointer">
+              <span>Арендовать за ${item.price} ₽</span>
+              <span>💖 →</span>
+            </button>
+          `}
+        </div>
+      `;
+
+        egirlGrid.appendChild(card);
+      });
+    }
+
+    renderEgirlGrid();
+
+    function currentPollVotes() {
+      const votes = creatorSettings.votes && typeof creatorSettings.votes === 'object' ? creatorSettings.votes : {};
+      return {
+        25: Number.isFinite(Number(votes[25])) ? Number(votes[25]) : 249,
+        24: Number.isFinite(Number(votes[24])) ? Number(votes[24]) : 181,
+        22: Number.isFinite(Number(votes[22])) ? Number(votes[22]) : 128
+      };
+    }
+
+    const pollVotes = currentPollVotes();
+    Object.keys(pollVotes).forEach(num => {
+      const count = document.getElementById(`main-votes-${num}`);
+      if (count) count.textContent = String(pollVotes[num]);
+    });
+
+    // =========================================================
+    // МЕМ-ЗОНА
+    // =========================================================
+    const MEMES = [
+      { id: 'mm1', cat: 'streamers', catLabel: 'Стримеры', num: 1, title: '«чат, это реально?»', note: 'Когда момент залетает в нарезки мгновенно.' },
+      { id: 'mm2', cat: 'streamers', catLabel: 'Стримеры', num: 3, title: '«бро, это уже история»', note: 'Легендарный кадр из ленты.' },
+      { id: 'mm3', cat: 'absurd', catLabel: 'Абсурд', num: 4, title: '«что вообще происходит»', note: 'Абсурдный вайб без лишних объяснений.' },
+      { id: 'mm4', cat: 'discord', catLabel: 'Discord', num: 6, title: '«я просто зашёл посмотреть»', note: 'Классика вечернего сидения на сервере.' },
+      { id: 'mm5', cat: 'community', catLabel: 'Комьюнити-мемы', num: 7, title: '«ДАЖЕ БУТЫЛКА ПИВА НАС НЕ РАЗЛУЧИТ»', note: 'Генсуха и создатель сервера mellstroy.game (ПРОСТО ТОЛЯН).' },
+      { id: 'mm6', cat: 'absurd', catLabel: 'Абсурд', num: 8, title: '«ПЕЧАЛЬКА 🥺🥺»', note: 'Просто Толян и бывшая Лерка Койс — грустный архивный вайб 🥺🥺.' }
+    ];
+
+    const memesGrid = document.getElementById('memes-grid');
+
+    function renderMemes(category = 'all') {
+      memesGrid.innerHTML = '';
+      const list = category === 'all' ? MEMES : MEMES.filter(m => m.cat === category);
+
+      list.forEach(m => {
+        const el = document.createElement('article');
+        el.className = 'group rounded-3xl bg-cardBg border border-white/10 hover:border-neonPurple/60 overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-1 shadow-xl';
+
+        el.innerHTML = `
+          <div class="cursor-pointer" onclick="openMemeModal('${m.id}')">
+            <div class="relative h-60 bg-[#0B0B12] overflow-hidden">
+              <img data-media="${m.num}" alt="${m.title}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-extrabold text-lg text-white mb-1">${m.title}</h3>
+              <p class="text-xs sm:text-sm text-textSecondary">${m.note}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2 border-t border-white/5 flex items-center gap-2">
+            <button type="button" onclick="bumpReaction(this)" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neonPurple/25 border border-white/10 font-mono text-xs text-white cursor-pointer transition">
+              🔥 <span>24</span>
+            </button>
+            <button type="button" onclick="bumpReaction(this)" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-brightPink/25 border border-white/10 font-mono text-xs text-white cursor-pointer transition">
+              💀 <span>11</span>
+            </button>
+            <button type="button" onclick="bumpReaction(this)" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-electricBlue/25 border border-white/10 font-mono text-xs text-white cursor-pointer transition">
+              🥺 <span>19</span>
+            </button>
+          </div>
+        `;
+
+        memesGrid.appendChild(el);
+      });
+
+      refreshAllMedia();
+    }
+
+    function bumpReaction(btn) {
+      playEffect('click');
+      const span = btn.querySelector('span');
+      span.textContent = (parseInt(span.textContent, 10) || 0) + 1;
+      btn.classList.add('border-acidLime', 'text-acidLime');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playEffect('click');
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-4 py-2 rounded-xl font-mono text-xs font-bold bg-cardBg text-textSecondary hover:text-white border border-white/10 cursor-pointer transition';
+        });
+        btn.className = 'filter-btn px-4 py-2 rounded-xl font-mono text-xs font-bold bg-neonPurple text-white cursor-pointer transition';
+        renderMemes(btn.dataset.cat);
+      });
+    });
+
+    // =========================================================
+    // МОДАЛЬНЫЕ ОКНА (ПЕРСОНАЖИ, МЕМЫ И АРЕНДА E-GIRL)
+    // =========================================================
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    const modalContent = document.getElementById('modal-content');
+    const modalClose = document.getElementById('modal-close');
+
+    function showModal(html) {
+      playEffect('open');
+      modalContent.innerHTML = html;
+      modalBackdrop.classList.remove('hidden');
+      modalBackdrop.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      refreshAllMedia();
+    }
+
+    function hideModal() {
+      modalBackdrop.classList.add('hidden');
+      modalBackdrop.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    try {
+      const savedPavlaVote = localStorage.getItem('pavlaPollVote');
+      if (savedPavlaVote) window.mainPavlaVote = Number(savedPavlaVote);
+    } catch (_) {}
+
+    function voteOnMainPage(num, name, baseVotes) {
+      playEffect('click');
+      if (window.mainPavlaVote) {
+        showToast('Вы уже проголосовали');
+        return;
+      }
+      try {
+        const savedVote = localStorage.getItem('pavlaPollVote');
+        if (savedVote) {
+          window.mainPavlaVote = Number(savedVote);
+          showToast('Вы уже проголосовали');
+          return;
+        }
+      } catch (_) {}
+
+      window.mainPavlaVote = num;
+      try { localStorage.setItem('pavlaPollVote', String(num)); } catch (_) {}
+
+      document.querySelectorAll('.main-poll-option').forEach(option => {
+        option.classList.remove('border-neonPurple/70', 'border-2');
+        option.classList.add('border-white/10');
+      });
+      const selected = document.querySelector(`[data-main-vote="${num}"]`);
+      if (selected) {
+        selected.classList.remove('border-white/10');
+        selected.classList.add('border-neonPurple/70', 'border-2');
+      }
+
+      const votes = currentPollVotes();
+      votes[num] = (votes[num] || Number(baseVotes) || 0) + 1;
+      creatorSettings.votes = votes;
+      Object.keys(votes).forEach(voteNum => {
+        const voteSpan = document.getElementById(`main-votes-${voteNum}`);
+        if (voteSpan) voteSpan.textContent = String(votes[voteNum]);
+      });
+      const status = document.getElementById('main-vote-status');
+      if (status) {
+        status.textContent = `Голос принят: ${name}`;
+        status.className = 'mt-4 font-mono text-[11px] text-acidLime';
+      }
+    }
+
+    function openProfileModal(id) {
+      const c = CHARACTERS.find(item => item.id === id);
+      if (!c) return;
+      showModal(`
+        <div class="space-y-5">
+          <div class="rounded-2xl overflow-hidden bg-[#09090F] border border-white/15">
+            <img data-media="${c.num}" alt="${c.name}" class="w-full max-h-[420px] object-contain mx-auto" />
+          </div>
+          <div>
+            <h3 class="font-display font-black text-2xl sm:text-3xl text-white">${c.name}</h3>
+            <p class="text-sm sm:text-base text-textSecondary mt-2 leading-relaxed">${c.desc}</p>
+          </div>
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <a href="https://discord.gg/r7Wcg2MUc" target="_blank" rel="noopener noreferrer" class="btn-neon flex-1 py-3.5 px-5 rounded-xl font-display font-bold text-xs sm:text-sm text-white text-center">
+              ЗАЛЕТЕТЬ В DISCORD ↗
+            </a>
+            <button type="button" onclick="hideModal()" class="py-3.5 px-6 rounded-xl bg-white/10 hover:bg-white/15 font-display font-bold text-xs sm:text-sm text-white cursor-pointer transition">
+              Закрыть
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openEgirlRentModal(id) {
+      const item = EGIRLS.find(g => g.id === id);
+      if (!item) return;
+      window.rentCheckout = { item, hours: 1, total: item.price };
+
+      showModal(`
+        <div class="space-y-3">
+          <div class="relative overflow-hidden rounded-[22px] border border-[#b9a2ff]/30 bg-[#100d1b] shadow-[0_18px_55px_rgba(99,72,190,0.28)]">
+            <div class="absolute top-4 left-4 z-10 flex items-center gap-2 rounded-full border border-[#cbbcff]/20 bg-[#100d1b]/80 px-3 py-1.5 backdrop-blur-md">
+              <span class="h-2 w-2 rounded-full bg-[#a78bfa] shadow-[0_0_12px_#a78bfa]"></span>
+              <span class="font-mono text-[10px] font-bold text-[#d8ceff]">ONLINE</span>
+            </div>
+            <img data-media="${item.num}" alt="${escapeHTML(item.caption)}" class="w-full h-[360px] object-cover object-top" />
+            <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#100d1b] to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+              <div>
+                <h3 class="font-display font-black text-xl text-white">${escapeHTML(item.title)}</h3>
+                <p class="mt-1 font-mono text-[10px] text-[#b9a2ff]">${item.age} лет • ${escapeHTML(item.city)}</p>
+              </div>
+              <div class="text-right">
+                <p class="font-mono text-[10px] text-white/45 line-through">${item.oldPrice} ₽</p>
+                <p class="font-display font-black text-lg text-[#f0c27a]">${item.price} ₽</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="checkout-payment-panel">
+            <button type="button" disabled aria-disabled="true" class="relative w-full overflow-hidden rounded-[16px] border border-white/15 bg-white/5 py-4 px-5 font-display text-sm font-black text-white/50 opacity-70 cursor-not-allowed">
+              <span class="line-through decoration-2">ОПЛАТА</span> ПОКА НЕ ДОСТУПНА
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function updateRentPrice(basePrice, hours, btn) {
+      playEffect('click');
+      const totalEl = document.getElementById('rent-total-price');
+      if (totalEl) totalEl.textContent = `${basePrice * hours} ₽`;
+      if (window.rentCheckout) {
+        window.rentCheckout.hours = hours;
+        window.rentCheckout.total = basePrice * hours;
+      }
+      document.querySelectorAll('.rent-hour-btn').forEach(b => {
+        b.className = 'rent-hour-btn py-2.5 px-3 rounded-xl bg-white/10 text-white hover:bg-white/20 font-mono text-xs font-bold cursor-pointer transition';
+      });
+      btn.className = 'rent-hour-btn py-2.5 px-3 rounded-xl bg-neonPurple text-white font-mono text-xs font-bold cursor-pointer transition';
+    }
+
+    function openEgirlCheckout() {
+      if (!window.rentCheckout) return;
+      const { item, hours, total } = window.rentCheckout;
+      window.rentCheckout.vote = null;
+
+      showModal(`
+        <div class="space-y-5">
+          <div class="pr-10">
+            <span class="inline-block px-3 py-1 rounded-xl bg-brightPink/20 border border-brightPink/40 font-mono text-xs font-bold text-brightPink">ОФОРМЛЕНИЕ ЗАКАЗА</span>
+          </div>
+
+          <div class="grid sm:grid-cols-[180px_1fr] gap-5">
+            <div class="rounded-2xl overflow-hidden bg-[#09090F] border border-white/15 h-56 sm:h-full min-h-[220px]">
+              <img data-media="${item.num}" alt="${item.caption}" class="w-full h-full object-cover object-top" />
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <p class="font-mono text-[11px] font-bold text-acidLime">${item.caption}</p>
+                <h3 class="font-display font-black text-2xl text-white">${item.title}</h3>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+                  <p class="font-mono text-[10px] text-textSecondary">ДЛИТЕЛЬНОСТЬ</p>
+                  <p class="font-display font-bold text-white mt-1">${hours} ${hours === 1 ? 'час' : hours === 5 ? 'часов' : 'часа'}</p>
+                </div>
+                <div class="rounded-2xl bg-acidLime/10 border border-acidLime/30 p-3">
+                  <p class="font-mono text-[10px] text-acidLime">К ОПЛАТЕ</p>
+                  <p class="font-display font-black text-xl text-acidLime mt-1">${total} ₽</p>
+                </div>
+              </div>
+
+              <div id="checkout-payment-panel" class="rounded-2xl bg-[#09090F] border border-white/15 p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-white">ОПЛАТА ВРЕМЕННО НЕДОСТУПНА</span>
+                  <span class="font-mono text-[10px] text-textSecondary">ПРИЁМ ОТКЛЮЧЕН</span>
+                </div>
+                <button type="button" disabled aria-disabled="true" class="w-full py-3.5 rounded-xl border border-white/15 bg-white/5 font-display font-black text-sm text-white/50 opacity-70 cursor-not-allowed">
+                  <span class="line-through decoration-2">ОПЛАТА</span> ПОКА НЕ ДОСТУПНА
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function voteForPavla(num, name, baseVotes) {
+      playEffect('click');
+      if (!window.rentCheckout) return;
+      window.rentCheckout.vote = num;
+
+      document.querySelectorAll('.poll-option').forEach(option => {
+        option.className = 'poll-option group text-left rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-brightPink/70 transition cursor-pointer';
+      });
+      const selected = document.querySelector(`[data-vote="${num}"]`);
+      if (selected) {
+        selected.className = 'poll-option group text-left rounded-2xl overflow-hidden bg-brightPink/15 border-2 border-acidLime shadow-lg transition cursor-pointer';
+      }
+
+      const voteSpan = document.getElementById(`votes-${num}`);
+      if (voteSpan) voteSpan.textContent = String(baseVotes + 1);
+      const status = document.getElementById('vote-status');
+      if (status) {
+        status.textContent = `Вы проголосовали за «${name}»`;
+        status.className = 'font-mono text-[11px] text-acidLime';
+      }
+    }
+
+    function openMemeModal(id) {
+      const m = MEMES.find(item => item.id === id);
+      if (!m) return;
+      showModal(`
+        <div class="space-y-5">
+          <span class="inline-block px-3 py-1 rounded-xl bg-neonPurple/20 border border-neonPurple/40 font-mono text-xs font-bold text-neonPurple">
+            ${m.catLabel}
+          </span>
+          <div class="rounded-2xl overflow-hidden bg-[#09090F] border border-white/15">
+            <img data-media="${m.num}" alt="${m.title}" class="w-full max-h-[60vh] object-contain mx-auto" />
+          </div>
+          <div>
+            <h3 class="font-display font-black text-2xl sm:text-3xl text-white">${m.title}</h3>
+            <p class="text-sm sm:text-base text-textSecondary mt-1">${m.note}</p>
+          </div>
+        </div>
+      `);
+    }
+
+    modalClose.addEventListener('click', hideModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) hideModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modalBackdrop.classList.contains('hidden')) hideModal();
+    });
+
+    // =========================================================
+    // ЗВУКОВЫЕ ЭФФЕКТЫ (ВЫКЛЮЧЕНЫ ПО УМОЛЧАНИЮ)
+    // =========================================================
+    let soundEnabled = false;
+    const soundBtn = document.getElementById('sound-btn');
+    const iconOff = document.getElementById('icon-sound-off');
+    const iconOn = document.getElementById('icon-sound-on');
+
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      iconOff.classList.toggle('hidden', soundEnabled);
+      iconOn.classList.toggle('hidden', !soundEnabled);
+      if (soundEnabled) playEffect('open');
+      showToast(soundEnabled ? '🔊 Звуковые эффекты включены' : '🔇 Звуковые эффекты выключены');
+    });
+
+    function playEffect(type) {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'click') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, ctx.currentTime);
+          gain.gain.setValueAtTime(0.06, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(780, ctx.currentTime + 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.08);
+        } else if (type === 'open') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, ctx.currentTime);
+          gain.gain.setValueAtTime(0.06, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(640, ctx.currentTime + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.13);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.13);
+        } else {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(440, ctx.currentTime);
+          gain.gain.setValueAtTime(0.05, ctx.currentTime);
+          osc.frequency.setValueAtTime(660, ctx.currentTime + 0.08);
+          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.28);
+        }
+      } catch (_) {}
+    }
+
+    // =========================================================
+    // КОПИРОВАНИЕ ССЫЛКИ, МЕНЮ, ПАРАЛЛАКС И ПОДСКАЗКИ
+    // =========================================================
+    const toastBox = document.getElementById('toast-box');
+    function showToast(msg) {
+      const t = document.createElement('div');
+      t.className = 'px-4 py-3 rounded-2xl bg-[#191925]/95 backdrop-blur-xl border border-neonPurple/50 text-white font-mono text-xs sm:text-sm shadow-2xl';
+      t.textContent = msg;
+      toastBox.appendChild(t);
+      setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => t.remove(), 250);
+      }, 2800);
+    }
+
+    document.getElementById('copy-link-btn').addEventListener('click', async () => {
+      const textToCopy = 'https://discord.gg/r7Wcg2MUc';
+      const markCopied = () => {
+        document.getElementById('copy-link-text').textContent = 'Скопировано!';
+        showToast('Ссылка Discord скопирована');
+        setTimeout(() => {
+          document.getElementById('copy-link-text').textContent = 'Скопировать ссылку';
+        }, 2200);
+      };
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(textToCopy);
+          markCopied();
+          return;
+        }
+        const input = document.createElement('input');
+        input.value = textToCopy;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+        markCopied();
+      } catch (_) {
+        showToast('Ссылка: https://discord.gg/r7Wcg2MUc');
+      }
+    });
+
+    const burgerBtn = document.getElementById('burger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    burgerBtn.addEventListener('click', () => {
+      playEffect('click');
+      const open = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', open);
+      burgerBtn.setAttribute('aria-expanded', String(!open));
+    });
+    document.querySelectorAll('.mobile-link').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        burgerBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    function renderAccount(user) {
+      const signedIn = Boolean(user);
+      document.getElementById('desktop-guest-actions').classList.toggle('hidden', signedIn);
+      document.getElementById('desktop-user-actions').classList.toggle('hidden', !signedIn);
+      document.getElementById('mobile-guest-actions').classList.toggle('hidden', signedIn);
+      document.getElementById('mobile-user-actions').classList.toggle('hidden', !signedIn);
+      document.getElementById('footer-guest-actions').classList.toggle('hidden', signedIn);
+      document.getElementById('footer-user-actions').classList.toggle('hidden', !signedIn);
+      document.getElementById('footer-admin-login').classList.toggle('hidden', signedIn);
+
+      if (!user) return;
+
+      const displayName = user.username || user.email;
+      const initial = Array.from(displayName)[0]?.toUpperCase() || '?';
+      document.getElementById('desktop-profile-name').textContent = displayName;
+      document.getElementById('desktop-profile-email').textContent = user.email;
+      document.getElementById('desktop-profile-avatar').textContent = initial;
+      document.getElementById('desktop-profile-role').textContent = user.isAdmin ? 'Администратор' : 'Участник';
+      document.getElementById('mobile-profile-name').textContent = displayName;
+      document.getElementById('mobile-profile-email').textContent = user.email;
+      document.getElementById('footer-profile-name').textContent = displayName;
+
+      for (const id of ['desktop-admin-link', 'mobile-admin-link', 'footer-admin-link']) {
+        document.getElementById(id).classList.toggle('hidden', !user.isAdmin);
+      }
+    }
+
+    async function loadAccountState() {
+      try {
+        const response = await fetch('/api/auth/me', { cache: 'no-store' });
+        if (response.status === 401) {
+          renderAccount(null);
+          return;
+        }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const { user } = await response.json();
+        renderAccount(user);
+      } catch (error) {
+        console.error('Не удалось проверить состояние аккаунта:', error);
+        renderAccount(null);
+      }
+    }
+
+    const profileToggle = document.getElementById('desktop-profile-toggle');
+    const profileMenu = document.getElementById('desktop-profile-menu');
+    profileToggle.addEventListener('click', () => {
+      const isOpen = !profileMenu.classList.contains('hidden');
+      profileMenu.classList.toggle('hidden', isOpen);
+      profileToggle.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    document.addEventListener('click', event => {
+      if (!event.target.closest('#desktop-user-actions')) {
+        profileMenu.classList.add('hidden');
+        profileToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        profileMenu.classList.add('hidden');
+        profileToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.querySelectorAll('.logout-action').forEach(button => {
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+          const response = await fetch('/api/auth/logout', { method: 'POST' });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.error || 'Не удалось выйти из аккаунта.');
+          renderAccount(null);
+          profileMenu.classList.add('hidden');
+          mobileMenu.classList.add('hidden');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+          showToast(data.message || 'Вы вышли из аккаунта.');
+        } catch (error) {
+          showToast(error.message || 'Не удалось выйти из аккаунта.');
+        } finally {
+          button.disabled = false;
+        }
+      });
+    });
+
+    const cursorAura = document.getElementById('cursor-aura');
+    const parallaxEls = document.querySelectorAll('.parallax-el');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reducedMotion) {
+      window.addEventListener('mousemove', (e) => {
+        if (cursorAura) {
+          cursorAura.style.left = `${e.clientX}px`;
+          cursorAura.style.top = `${e.clientY}px`;
+        }
+        const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+        const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+        parallaxEls.forEach(el => {
+          const depth = Number(el.dataset.depth || 12);
+          el.style.transform = `translate3d(${nx * depth}px, ${ny * depth}px, 0)`;
+        });
+      }, { passive: true });
+    }
+
+    const tooltip = document.getElementById('hover-tooltip');
+    document.querySelectorAll('[data-tooltip]').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        tooltip.textContent = el.dataset.tooltip;
+        tooltip.classList.remove('hidden');
+      });
+      el.addEventListener('mousemove', (e) => {
+        tooltip.style.left = `${Math.min(window.innerWidth - 240, e.clientX + 14)}px`;
+        tooltip.style.top = `${e.clientY + 16}px`;
+      });
+      el.addEventListener('mouseleave', () => {
+        tooltip.classList.add('hidden');
+      });
+    });
+
+    document.getElementById('logo-btn').addEventListener('click', () => {
+      playEffect('click');
+      document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.addEventListener('click', event => {
+      const control = event.target.closest('a[data-sound], button[data-sound]');
+      if (!control || control.id === 'sound-btn') return;
+      playEffect(control.dataset.sound || 'click');
+    });
+
+    // Старт
+    renderMemes('all');
+    refreshAllMedia();
+    loadSiteSettings();
+    loadAccountState();
+
+    async function loadSiteSettings() {
+      try {
+        const response = await fetch('/api/site-settings');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const settings = await response.json();
+        creatorSettings = settings;
+
+        EGIRLS.forEach(item => {
+          const saved = settings.egirls && settings.egirls[item.id];
+          if (!saved) return;
+          item.title = [saved.firstName, saved.lastName].filter(Boolean).join(' ');
+          item.city = saved.city;
+          item.age = saved.age;
+          item.price = saved.price;
+          item.oldPrice = saved.oldPrice;
+          item.perks = saved.perks;
+        });
+        if (settings.images && typeof settings.images === 'object') {
+          Object.keys(settings.images).forEach(num => {
+            if (Number.isInteger(Number(num)) && typeof settings.images[num] === 'string') {
+              MEDIA[num] = settings.images[num];
+            }
+          });
+        }
+
+        Object.entries(currentPollVotes()).forEach(([num, count]) => {
+          const voteSpan = document.getElementById(`main-votes-${num}`);
+          if (voteSpan) voteSpan.textContent = String(count);
+        });
+        renderEgirlGrid();
+        refreshAllMedia();
+      } catch (error) {
+        console.error('Не удалось загрузить общие настройки:', error);
+        showToast('Не удалось загрузить данные. Проверьте подключение к серверу.');
+      }
+    }
+  </script>
+</body>
+</html>

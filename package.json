@@ -1,0 +1,35 @@
+{
+  "name": "egirlz-community",
+  "version": "2.0.0",
+  "description": "Windows desktop app with a shared Node.js backend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node backend.mjs",
+    "host": "node desktop/host.mjs",
+    "desktop": "tauri dev",
+    "dist:win": "tauri build --bundles nsis",
+    "tauri": "tauri",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.0.0",
+    "multer": "^2.0.2",
+    "nodemailer": "^10.6.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.6",
+    "localtunnel": "^2.0.2"
+  },
+  "overrides": {
+    "localtunnel": {
+      "axios": "^1.21.1"
+    }
+  }
+}

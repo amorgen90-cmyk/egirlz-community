@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#09090f" />
+  <title>Панель администратора — EGIRLZ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Space Grotesk", sans-serif; background: radial-gradient(ellipse at 10% 0%, rgba(224,122,74,.2), transparent 38%), #100e0c; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    @keyframes admin-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    main { animation: admin-enter .42s ease-out both; }
+    #editor > form > section { animation: admin-enter .4s ease-out both; }
+    #editor > form > section:nth-child(2) { animation-delay: .08s; }
+    #editor > form > section:nth-child(3) { animation-delay: .14s; }
+  </style>
+</head>
+<body class="min-h-screen text-white">
+  <header class="border-b border-white/10 bg-[#11101b]/75">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-5 sm:px-7">
+      <div>
+        <p class="mono text-[10px] uppercase tracking-[.2em] text-[#bba4ff]">Protected area</p>
+        <h1 class="mt-1 text-xl font-black sm:text-2xl">Панель администратора</h1>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="admin-user" class="hidden text-xs text-white/55 sm:block"></span>
+        <button id="logout" type="button" class="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-bold text-white/75 transition hover:bg-white/10">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-7 sm:py-12">
+    <div id="status" role="status" aria-live="polite" class="mb-6 hidden rounded-xl border px-4 py-3 text-sm"></div>
+    <div id="loading" class="rounded-2xl border border-white/10 bg-[#11101b] p-6 text-sm text-white/60">Проверяем права доступа…</div>
+    <section id="editor" class="hidden">
+      <div class="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="mono text-[10px] uppercase tracking-[.2em] text-[#bba4ff]">Изменения сохраняются на сервере</p>
+          <h2 class="mt-2 text-2xl font-black">Настройки приложения</h2>
+        </div>
+        <a href="/" class="text-sm font-bold text-[#c7afff] transition hover:text-white">Вернуться в приложение ↗</a>
+      </div>
+
+      <form id="settings-form" class="space-y-7">
+        <section class="rounded-2xl border border-white/10 bg-[#11101b] p-5 sm:p-7">
+          <h3 class="font-bold">Счётчики голосования</h3>
+          <p class="mt-1 text-xs text-white/45">Изменения будут видны всем участникам приложения.</p>
+          <div class="mt-4 grid gap-3 sm:grid-cols-3">
+            <label class="text-xs text-white/60">Первый вариант
+              <input name="votes25" type="number" min="0" max="1000000000" required class="mt-2 w-full rounded-lg border border-white/10 bg-black/25 px-3 py-2.5 text-white" />
+            </label>
+            <label class="text-xs text-white/60">Второй вариант
+              <input name="votes24" type="number" min="0" max="1000000000" required class="mt-2 w-full rounded-lg border border-white/10 bg-black/25 px-3 py-2.5 text-white" />
+            </label>
+            <label class="text-xs text-white/60">Третий вариант
+              <input name="votes22" type="number" min="0" max="1000000000" required class="mt-2 w-full rounded-lg border border-white/10 bg-black/25 px-3 py-2.5 text-white" />
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <div class="mb-4">
+            <h3 class="font-bold">Карточки каталога</h3>
+            <p class="mt-1 text-xs text-white/45">Имя и фамилия задаются отдельно; описание — по одному пункту на строку.</p>
+          </div>
+          <div id="cards" class="grid gap-4 xl:grid-cols-2"></div>
+        </section>
+
+        <div class="sticky bottom-4 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-[#11101b]/95 p-3 shadow-2xl backdrop-blur">
+          <button id="save-button" type="submit" class="rounded-xl bg-gradient-to-r from-[#c45c32] to-[#e08a55] px-6 py-3 font-bold text-white transition hover:brightness-110 disabled:opacity-60">Сохранить</button>
+          <span class="text-xs text-white/40">Настройки хранятся в SQLite на сервере.</span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('settings-form');
+    const statusBox = document.getElementById('status');
+    const cardsContainer = document.getElementById('cards');
+    let catalog;
+
+    function showStatus(message, success) {
+      statusBox.textContent = message;
+      statusBox.className = `mb-6 rounded-xl border px-4 py-3 text-sm ${success ? 'border-lime-300/20 bg-lime-300/5 text-lime-200' : 'border-rose-300/20 bg-rose-300/5 text-rose-200'}`;
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[character]);
+    }
+
+    async function requestJson(url, options = {}) {
+      const response = await fetch(url, { credentials: 'same-origin', ...options });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (response.status === 401 || response.status === 403) location.href = '/auth.html?mode=admin';
+        throw new Error(result.error || 'Запрос не выполнен.');
+      }
+      return result;
+    }
+
+    function renderCards() {
+      cardsContainer.innerHTML = Object.entries(catalog.egirls).map(([id, item]) => {
+        const imageNumber = ({ egirl11: 11, egirl12: 12, egirl13: 13, egirl14: 14, egirl15: 15, egirl16: 16, 'egirl-booked': 22 })[id];
+        const imageUrl = catalog.images && catalog.images[imageNumber];
+        return `
+          <fieldset class="rounded-2xl border border-white/10 bg-[#11101b] p-5">
+            <legend class="px-2 mono text-[10px] text-[#c7afff]">${escapeHTML(id)}</legend>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <label class="text-xs text-white/60">Имя
+                <input data-id="${id}" data-field="firstName" value="${escapeHTML(item.firstName)}" maxlength="50" required class="mt-1.5 w-full rounded-lg border border-white/10 bg-black/25 px-3 py-2 text-sm text-white" />
+              </label>
+              <label class="text-xs text-white/60">Фамилия
+                <input data-id="${id}" data-field="lastName" value="${escapeHTML(item.lastName)}" maxlength="50" class="mt-1.5 w-full rounded-lg border border-white/10 bg-black/25 px-3 py-2 text-sm text-white" />
+              </label>
+              <label class="text-xs text-white/60">Город
+                <input data-id="${id}" data-field="city" value="${escapeHTML(item.city)}" maxlength="60" required class="mt-1.5 w-full rounded-lg border border-white/10 bg-black/25 px-3 py-2 text-sm text-white" />
+              </label>
+              <label class="text-xs text-white/60">Возраст
+                <input data-id="${id}" data-field="age" type="number" min="18" max="99" value="${item.age}" required class="mt-1.5 w-full rounded-lg border border-white/10 bg-black/25 px-3 py-2 text-sm text-white" />
+              </label>
+              <label class="text-xs text-white/60">Цена за час
+                <input data-id="${id}" data-field="price" type="number" min="0" max="1000000" value="${item.price}" required class="mt-1.5 w-full rounded-lg border border-white/10 bg-black/25 px-3 py-2 text-sm text-white" />
+              </label>
+              <label class="text-xs text-white/60">Старая цена
+                <input data-id="${id}" data-field="oldPrice" type="number" min="0" max="1000000" value="${item.oldPrice}" required class="mt-1.5 w-full rounded-lg border border-white/10 bg-black/25 px-3 py-2 text-sm text-white" />
+              </label>
+              <label class="text-xs text-white/60 sm:col-span-2">Описание — по одному пункту на строку
+                <textarea data-id="${id}" data-field="perks" rows="3" required class="mt-1.5 w-full rounded-lg border border-white/10 bg-black/25 px-3 py-2 text-sm text-white">${escapeHTML(item.perks.join('\n'))}</textarea>
+              </label>
+              <div class="sm:col-span-2">
+                <label class="text-xs text-white/60">Фото карточки (JPG, PNG или WebP; до 1 МБ)
+                  <input data-upload-id="${id}" type="file" accept="image/jpeg,image/png,image/webp" class="mt-2 block w-full text-xs text-white/50 file:mr-3 file:rounded-lg file:border-0 file:bg-white/10 file:px-3 file:py-2 file:text-xs file:font-bold file:text-white" />
+                </label>
+                <img data-preview="${id}" src="${imageUrl ? escapeHTML(imageUrl) : ''}" alt="Предпросмотр" class="${imageUrl ? '' : 'hidden'} mt-3 h-32 w-full rounded-xl border border-white/10 object-cover object-top" />
+              </div>
+            </div>
+          </fieldset>
+        `;
+      }).join('');
+
+      form.elements.votes25.value = catalog.votes[25];
+      form.elements.votes24.value = catalog.votes[24];
+      form.elements.votes22.value = catalog.votes[22];
+    }
+
+    async function initialize() {
+      try {
+        const { user } = await requestJson('/api/auth/me');
+        if (!user.isAdmin) {
+          location.href = '/auth.html?mode=admin';
+          return;
+        }
+        document.getElementById('admin-user').textContent = user.email;
+        catalog = await requestJson('/api/admin/site-settings');
+        renderCards();
+        document.getElementById('loading').classList.add('hidden');
+        document.getElementById('editor').classList.remove('hidden');
+      } catch (error) {
+        if (!statusBox.textContent) showStatus(error.message, false);
+      }
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const saveButton = document.getElementById('save-button');
+      saveButton.disabled = true;
+      try {
+        const egirls = {};
+        for (const id of Object.keys(catalog.egirls)) {
+          const value = field => form.querySelector(`[data-id="${id}"][data-field="${field}"]`);
+          egirls[id] = {
+            firstName: value('firstName').value,
+            lastName: value('lastName').value,
+            city: value('city').value,
+            age: Number(value('age').value),
+            price: Number(value('price').value),
+            oldPrice: Number(value('oldPrice').value),
+            perks: value('perks').value.split('\n').map(line => line.trim()).filter(Boolean)
+          };
+        }
+        const updated = await requestJson('/api/admin/site-settings', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            egirls,
+            votes: {
+              25: Number(form.elements.votes25.value),
+              24: Number(form.elements.votes24.value),
+              22: Number(form.elements.votes22.value)
+            }
+          })
+        });
+        catalog = updated.catalog;
+        showStatus(updated.message, true);
+      } catch (error) {
+        showStatus(error.message, false);
+      } finally {
+        saveButton.disabled = false;
+      }
+    });
+
+    cardsContainer.addEventListener('change', async event => {
+      const input = event.target;
+      if (!input.matches('[data-upload-id]') || !input.files || !input.files[0]) return;
+      const id = input.dataset.uploadId;
+      const formData = new FormData();
+      formData.append('image', input.files[0]);
+      input.disabled = true;
+      try {
+        const result = await requestJson(`/api/admin/images/${encodeURIComponent(id)}`, {
+          method: 'POST',
+          body: formData
+        });
+        const imageNumber = ({ egirl11: 11, egirl12: 12, egirl13: 13, egirl14: 14, egirl15: 15, egirl16: 16, 'egirl-booked': 22 })[id];
+        catalog.images = catalog.images || {};
+        catalog.images[imageNumber] = result.image;
+        const preview = cardsContainer.querySelector(`[data-preview="${id}"]`);
+        preview.src = `${result.image}?v=${Date.now()}`;
+        preview.classList.remove('hidden');
+        showStatus(result.message, true);
+      } catch (error) {
+        showStatus(error.message, false);
+      } finally {
+        input.disabled = false;
+        input.value = '';
+      }
+    });
+
+    document.getElementById('logout').addEventListener('click', async () => {
+      try {
+        await requestJson('/api/auth/logout', { method: 'POST' });
+        location.href = '/';
+      } catch (error) {
+        showStatus(error.message, false);
+      }
+    });
+
+    initialize();
+  </script>
+</body>
+</html>
