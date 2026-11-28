@@ -274,7 +274,7 @@ fn has_local_origin(request: &Request, local_origin: &str) -> bool {
     request
         .headers()
         .iter()
-        .find(|header| header.field.as_str().eq_ignore_ascii_case("origin"))
+        .find(|header| header.field.as_str().as_str().eq_ignore_ascii_case("origin"))
         .map(|header| header.value.as_str())
         == Some(local_origin)
 }
